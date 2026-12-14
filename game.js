@@ -110,8 +110,8 @@ function themeStage(chosen=null){
 function roundScoreboard(round){
  const rounds=Array.from({length:8},(_,i)=>{
   const n=i+1,state=n<round.round?'done':n===round.round?'current':'pending';
-  return '<li class="progress-tile '+state+'"'+(state==='current'?' aria-current="step"':'')+'><span>'+n+'</span>'+
-    (state==='done'?'<i class="progress-fajo" aria-hidden="true"></i>':'')+'</li>';
+  const label=state==='done'?'<span class="sr-only">Pregunta '+n+' superada</span><img class="progress-fajo" src="round-fajo.svg" alt="" aria-hidden="true">':'<span>'+n+'</span>';
+  return '<li class="progress-tile '+state+'"'+(state==='current'?' aria-current="step"':'')+'>'+label+'</li>';
  }).join('');
  shell('<div class="studio theme-studio"><section class="video-wall theme-wall broadcast-topics round-scoreboard" aria-label="Marcador de avance">'+
   '<div class="round-score-face" role="status"><h2 class="sr-only">Pregunta '+round.round+' de 8</h2>'+

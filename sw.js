@@ -1,11 +1,11 @@
 'use strict';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='atrapa-paston-'+ROOT.pathname+'-';
-const CACHE=PREFIX+'052';
+const CACHE=PREFIX+'053';
 const privateSite=ROOT.hostname.endsWith('.chatgpt.site');
-const assets=['style.css?v=052','studio.css?v=052','questions.js?v=030','questions-ampliacion.js?v=051',
- 'question-rotation.js?v=048','host-lines.js?v=040','host-flow.js?v=048','game.js?v=049','install.js?v=050','install.css?v=050',
- 'studio.svg','theme-monitor.svg','eur50-specimen-ecb.jpg','icons/paston.svg','icons/paston-180.png',
+const assets=['style.css?v=052','studio.css?v=053','questions.js?v=030','questions-ampliacion.js?v=051',
+ 'question-rotation.js?v=048','host-lines.js?v=040','host-flow.js?v=048','game.js?v=053','install.js?v=050','install.css?v=050',
+ 'studio.svg','theme-monitor.svg','round-fajo.svg','eur50-specimen-ecb.jpg','icons/paston.svg','icons/paston-180.png',
  'icons/paston-192.png','icons/paston-512.png','manifest.webmanifest'];
 const allowed=new Set(assets.map(file=>new URL(file,ROOT).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

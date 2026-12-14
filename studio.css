@@ -1051,12 +1051,8 @@ body:has(.game-view.bet-lit) #host-dialog .dialog-card.timed-notice{pointer-even
  box-shadow:inset 0 0 0 1px #ffe2a5;text-shadow:0 1px 2px #641a09,0 0 5px #ffda7c;
 }
 .round-score-steps .done{background:#28121ad1}
-.round-score-steps .done span{font-size:clamp(.6rem,2cqi,.92rem);color:#fff3dc;align-self:end;margin-bottom:4%;z-index:1}
 .round-score-steps .progress-fajo{
- position:absolute;top:15%;width:58%;height:49%;pointer-events:none;transform:rotate(-25deg);
- border:1px solid #4d3336;border-radius:1px;
- background:linear-gradient(90deg,transparent 36%,#fff5d8 36%,#eee1c8 59%,transparent 59%),repeating-linear-gradient(0deg,#92776b 0 1px,#e6c6ab 1px 2px);
- box-shadow:1px 2px 0 #583f43,2px 3px 4px #130a16;
+ display:block;width:94%;height:88%;object-fit:contain;pointer-events:none;
 }
 .game-view .round-scoreboard .round-score-cash{
  margin:0;padding:0;align-self:center;white-space:nowrap;
