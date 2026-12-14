@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 730" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <radialGradient id="black"><stop stop-color="#181452"/><stop offset=".62" stop-color="#090b28"/><stop offset="1" stop-color="#03040e"/></radialGradient>
+ <radialGradient id="pool"><stop stop-color="#4577fc" stop-opacity=".44"/><stop offset=".6" stop-color="#352bc8" stop-opacity=".18"/><stop offset="1" stop-color="#090b24" stop-opacity="0"/></radialGradient>
+ <linearGradient id="led"><stop stop-color="#2a2aab" stop-opacity=".05"/><stop offset=".24" stop-color="#5a54f7"/><stop offset=".5" stop-color="#c5ceff"/><stop offset=".78" stop-color="#5a54f7"/><stop offset="1" stop-color="#2a2aab" stop-opacity=".05"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#111436"/><stop offset="1" stop-color="#02030c"/></linearGradient>
+ <pattern id="dots" width="17" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#7787f9" opacity=".58"/><circle cx="12" cy="9" r="1.2" fill="#6d37ff" opacity=".7"/></pattern>
+</defs>
+<path fill="url(#black)" d="M0 0h1240v730H0z"/>
+<ellipse cx="620" cy="122" rx="480" ry="124" fill="none" stroke="#262672" stroke-width="2"/>
+<path d="M0 143Q620 -60 1240 143M-70 170Q620 -52 1310 170M-70 187Q620 -23 1310 187" stroke="url(#led)" fill="none" opacity=".76"/>
+<path d="M0 132 354 287 329 430 0 387ZM1240 132 886 287 911 430 1240 387Z" fill="url(#dots)" opacity=".72"/>
+<g fill="none" stroke="url(#led)">
+ <path d="M0 190 342 323M0 232 333 349M0 272 327 375M0 316 323 401M1240 190 898 323M1240 232 907 349M1240 272 913 375M1240 316 917 401" opacity=".68" stroke-width="2"/>
+ <path d="M0 363Q620 556 1240 363M0 373Q620 566 1240 373" stroke-width="2"/>
+</g>
+<path d="M0 456Q620 525 1240 456V730H0Z" fill="url(#floor)"/>
+<ellipse cx="620" cy="573" rx="563" ry="213" fill="url(#pool)"/>
+<g fill="none" stroke="url(#led)" opacity=".47">
+ <ellipse cx="620" cy="563" rx="385" ry="108"/>
+ <ellipse cx="620" cy="563" rx="437" ry="133" stroke-width="2"/>
+ <ellipse cx="620" cy="563" rx="510" ry="163"/>
+</g>
+</svg>

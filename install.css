@@ -1,0 +1,7 @@
+#install-dialog{width:min(440px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:24px;color:#fbf4ff;background:#211a42;border:1px solid #a48bff;border-radius:20px;box-shadow:0 12px 65px #070510c0}
+#install-dialog::backdrop{background:#090619ba}
+#install-dialog h2{margin:0 0 .4em}
+#install-dialog p{margin:0 0 1.1em}
+#install-dialog form{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+#install-dialog button[hidden],#install-open[hidden]{display:none}
+footer #install-open{min-height:0;margin-inline-end:12px;padding:3px 8px}

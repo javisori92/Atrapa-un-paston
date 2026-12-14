@@ -1,0 +1,28 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frases del presentador · Atrapa un pastón</title><link rel="stylesheet" href="style.css?v=027">
+<body><main><article class="sheet">
+<p class="eyebrow">Locución · Archivo de emisiones</p>
+<h1 style="font-size:clamp(2rem,7vw,3.8rem);line-height:1">Frases de Manel</h1>
+<p id="source-summary"></p>
+<p>Solo se incluyen citas breves identificables en los cortes o atribuidas al presentador por Antena 3. Las marcas son del vídeo publicado. El juego usa cada frase en una situación compatible y deja silencio cuando no tiene una cita que encaje.</p>
+<div id="phrases"></div>
+<p><a href="./">Volver a Atrapa un pastón</a> · <a href="referencia-emision.html">Comparativa de rondas</a></p>
+</article></main>
+<script src="host-lines.js?v=037"></script>
+<script>
+const {sources,byMoment,titles}=window.HOST_ARCHIVE;
+const qs=[...new Set(Object.values(byMoment).flat().map(x=>x.quote))];
+const refs=new Set(Object.values(byMoment).flat().map(x=>x.source));
+document.querySelector('#source-summary').textContent=qs.length+' frases distintas en '+refs.size+' cortes oficiales.';
+const sheet=document.querySelector('#phrases');
+for(const [moment,rows] of Object.entries(byMoment)){
+ if(!rows.length)continue;
+ const heading=document.createElement('h2');heading.textContent=titles[moment];sheet.append(heading);
+ const list=document.createElement('ul');sheet.append(list);
+ for(const {quote,source,at} of rows){
+  const li=document.createElement('li'),q=document.createElement('q'),a=document.createElement('a');
+  q.textContent=quote;a.href=sources[source].url;a.textContent=sources[source].title+(at?' · '+at:'');
+  li.append(q,document.createTextNode(' '),a);list.append(li);
+ }
+}
+</script></body></html>
