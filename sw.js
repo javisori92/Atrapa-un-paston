@@ -1,9 +1,9 @@
 'use strict';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='atrapa-paston-'+ROOT.pathname+'-';
-const CACHE=PREFIX+'050';
+const CACHE=PREFIX+'052';
 const privateSite=ROOT.hostname.endsWith('.chatgpt.site');
-const assets=['style.css?v=030','studio.css?v=049','questions.js?v=030','questions-ampliacion.js?v=042',
+const assets=['style.css?v=052','studio.css?v=052','questions.js?v=030','questions-ampliacion.js?v=051',
  'question-rotation.js?v=048','host-lines.js?v=040','host-flow.js?v=048','game.js?v=049','install.js?v=050','install.css?v=050',
  'studio.svg','theme-monitor.svg','eur50-specimen-ecb.jpg','icons/paston.svg','icons/paston-180.png',
  'icons/paston-192.png','icons/paston-512.png','manifest.webmanifest'];

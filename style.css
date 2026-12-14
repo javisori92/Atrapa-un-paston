@@ -28,8 +28,8 @@
 .desk .tray.lit .answer,.desk .tray.opening .answer{box-shadow:inset 0 0 0 1px #ffe0a2,0 0 12px #f4ae59;background:linear-gradient(#b8591c,#6c2c19)}
 .tray.opening .shutter,.tray.fallen .shutter{transform:perspective(220px) rotateX(-85deg) translateY(28px);opacity:.2}
 .tray.fallen .answer{background:linear-gradient(#343745,#1c2031);color:#e1e3ec;box-shadow:none}
-.tray.saved .answer{background:linear-gradient(#246e55,#193e40);box-shadow:inset 0 0 0 1px #a0ffce,0 0 12px #6cf8bc}
-.tray.saved .shutter{box-shadow:inset 0 0 0 3px #6ae1a7aa,inset 0 0 20px #0d2044}
+
+
 .desk .reserve{margin:8px auto 0;padding:4px 8px;max-width:680px;gap:5px 10px;color:#192645;border-color:#a0a9c8;background:#dfe6f5}
 .reserve-label{font-size:.86rem}.reserve-label b{display:block;color:#11264a}
 .desk .reserve>button:not(.cash-stack),.desk .quick select{background:#eff4ff;color:#132650;border-color:#a0a9c8;min-height:36px;font-size:.83rem;padding:4px 7px}

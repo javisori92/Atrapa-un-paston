@@ -111,3 +111,10 @@ window.TV.push(
  {"id":"em-672216cddb930be9","r":8,"t":"Historia","q":"¿Qué nombre recibió el franco francés?","a":["Napoleón","Bonaparte"],"c":0,"s":"https://www.antena3.com/programas/millon/pareja-sevillana-ganan-15000-euros-gracias-napoleon-atrapa-millon_20120620571e77224beb287a291a696b.html","editorial":false},
  {"id":"em-66d7d54b4710f9e5","r":8,"t":"Fenómenos meteorológicos","q":"¿Cuál de estas palabras da nombre a un tipo de niebla?","a":["Meona","Cagona"],"c":0,"s":"https://www.antena3.com/programas/millon/tenian-clarisimo-ana-toni-llevan-50000-euros-gracias-este-tipo-niebla_2025022267ba1399500f960001160589.html","editorial":true}
 );
+
+/* Nueva tanda: emisiones oficiales, conservando el número de pregunta original. */
+window.TV.push(
+ {"id":"em-93771b477e0ed5d9","r":1,"t":"Exploración espacial","q":"¿Qué palabras dijo Neil Armstrong al pisar la Luna?","a":["Paso a paso llega el hombre","Un gran paso para el hombre","Un pequeño paso para el hombre","Qué zarpazo me ha dado este hombre"],"c":2,"s":"https://www.antena3.com/programas/millon/mejores-momentos/juanitosisi-jorge-apuestan-1-millon-euros-integro-sola-respuesta_2023011263bf42d250aecb00013040fc.html","editorial":true},
+ {"id":"em-3c35e06b8903cd62","r":1,"t":"Música","q":"¿Qué canta Rosalía en una de sus canciones?","a":["Aserejé ja de jé","Da ra ra ran, di ri ri ra…","Pa' ti naki, chicken teriyaki","Pa' tipos como tú uh uh uh uh"],"c":2,"s":"https://www.antena3.com/programas/millon/apostando-todo-chicken-teriyaki-adrian-denis-superan-exito-primera-pregunta_2024032365ff4882099903000143c8f8.html","editorial":false},
+ {"id":"em-95261cb36e03be9b","r":4,"t":"Calles y canciones","q":"¿Cuál de estos nombres de vías está en Madrid?","a":["Calle de la Chica de ayer","Autopista del Aserejé","Puente del Corazón Partío","Avenida del Chiki Chiki"],"c":2,"s":"https://www.antena3.com/programas/millon/caido-fajo-ultima-hora-corazonada-noelia-reyes-seguir-vivas_20250118678c29a56b777a00017891e1.html","editorial":true}
+);
