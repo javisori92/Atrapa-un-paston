@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.57 · 15 de diciembre de 2026
+- El presentador anuncia los temas; aparecen de uno en uno con un segundo de separación. Tras el segundo dice «Escoge un tema» y ambos quedan disponibles sin otro toque de confirmación.
+- Las respuestas giran mostrando primero la cara cerrada y luego el texto, con un giro más suave y sin lectura añadida. Se conservan las pausas entre giros y se respeta Reducir movimiento.
+
 ## 0.56 · 15 de diciembre de 2026
 - Al cerrar, el presentador repasa el importe y el nombre de cada opción con dinero y alterna cuatro frases de resolución sin repetirlas seguidas. No adelanta el acierto. En la final mantiene la pausa de suspense.
 - Pantallas de respuesta sin lectura en voz alta. Una sola entrada al enunciado, recordatorio en la séptima y explicaciones comprobadas solo después del resultado. Sigue sin haber intervenciones durante el minuto de apuesta.

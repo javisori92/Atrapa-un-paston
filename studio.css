@@ -714,11 +714,19 @@ body:has(.game-view)>#host-dialog{
  text-shadow:0 1px 1px #fff;font-size:clamp(.65rem,6.8cqi,1.05rem);
 }
 .game-view .answer-covered b{white-space:nowrap;color:#791f36}
-.game-view .question-studio .desk .answer-flip{
- animation:answer-turn .52s cubic-bezier(.15,.55,.3,1) both;
- transform-origin:center center;backface-visibility:hidden;
+.game-view .question-studio .desk :is(.answer-turn-out,.answer-flip){
+ transform-origin:center;backface-visibility:hidden;
 }
-@keyframes answer-turn{0%{transform:perspective(430px) rotateX(-88deg);filter:brightness(.7)}to{transform:none;filter:none}}
+.game-view .question-studio .desk .answer-turn-out{animation:answer-turn-out .30s cubic-bezier(.42,0,.68,.51) both}
+.game-view .question-studio .desk .answer-flip{animation:answer-turn .42s cubic-bezier(.22,.62,.34,1) both}
+@keyframes answer-turn-out{from{transform:perspective(700px) rotateX(0deg);filter:brightness(1)}to{transform:perspective(700px) rotateX(89deg);filter:brightness(.85)}}
+@keyframes answer-turn{from{transform:perspective(700px) rotateX(-89deg);filter:brightness(.85)}to{transform:perspective(700px) rotateX(0deg);filter:brightness(1)}}
+.game-view .broadcast-topics .theme-awaiting{visibility:hidden}
+.game-view .broadcast-topics .theme-revealed{animation:topic-reveal .37s cubic-bezier(.2,.68,.27,1) both}
+@keyframes topic-reveal{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .game-view .broadcast-topics .theme-revealed,.game-view .question-studio .desk :is(.answer-turn-out,.answer-flip){animation:none}
+}
 .game-view.round-ended .hud-action .gold{white-space:normal;text-wrap:balance}
 .game-view.round-ended .hud-action .gold:disabled{opacity:.7}
 body:has(.game-view.round-ended):not(:has(#host-dialog .speaking)){

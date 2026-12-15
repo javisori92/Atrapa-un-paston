@@ -94,7 +94,7 @@ function stageCash(){
 }
 function themeStage(chosen=null){
  const label=q=>' style="--label-size:'+(q.t.length>33?2.45:q.t.length>22?3.2:4.35)+'cqi"';
- const row=chosen?'<span class="theme-picked"'+label(chosen)+'>'+esc(chosen.t)+'</span>':S.choices.map((q,i)=>'<button data-act="topic" data-i="'+i+'"'+label(q)+(S.themeReady?'':' disabled')+'>'+esc(q.t)+'</button>').join('');
+ const row=chosen?'<span class="theme-picked"'+label(chosen)+'>'+esc(chosen.t)+'</span>':S.choices.map((q,i)=>'<button type="button" class="theme-awaiting" aria-hidden="true" data-act="topic" data-i="'+i+'"'+label(q)+' disabled>'+esc(q.t)+'</button>').join('');
  shell('<div class="studio theme-studio"><section class="video-wall theme-wall broadcast-topics" data-picked="'+(chosen?'true':'false')+'"><h2 class="sr-only">'+(chosen?'Tema elegido':'Elige un tema')+'</h2><div class="wall-answers theme-options">'+row+'</div></section>'+stageCash()+'</div>',true);
 }
 function roundScoreboard(round){
@@ -156,16 +156,35 @@ function showRoundTopics(){
  const next=rotation.draw(bank().filter(q=>q.r===S.round),db.rotation?.[k],shuffle);
  S.choices=next.choices;S.topicDraw=next;
  const roundNumber=S.round;
- const quote=roundNumber===4?hostLine('fourth'):roundNumber!==1?hostLine('choose'):'';
- const host=roundNumber===1?'Este millón ya es vuestro. Elegid un tema.':
-  roundNumber===4&&quote?quote+' Elige un tema.':
-  [hostFlow.intro(roundNumber),quote].filter(Boolean).join(' ');
+ const quote=roundNumber===4?hostLine('fourth'):'';
+ const intro=roundNumber===1?'Este millón ya es vuestro.':quote||hostFlow.intro(roundNumber);
  themeStage();
  const round=S;
- dialogue(host,()=>{if(S!==round||round.state!=='choose')return;round.themeReady=true;root.querySelectorAll('[data-act=topic]').forEach(b=>b.disabled=false);});
+ dialogue(intro+' Vamos a ver cuáles son los temas.',()=>revealTopics(round));
+}
+const reducedMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOPIC_GAP_MS=1000, TOPIC_ENTER_MS=370;
+async function revealTopics(round){
+ const still=()=>S===round&&round.state==='choose';
+ if(!still())return;
+ const buttons=[...root.querySelectorAll('[data-act=topic]')];
+ const reduce=reducedMotion();
+ for(let i=0;i<buttons.length;i++){
+  if(i)await sleep(TOPIC_GAP_MS);
+  if(!still()||!buttons[i].isConnected)return;
+  buttons[i].classList.remove('theme-awaiting');
+  buttons[i].classList.add('theme-revealed');
+  buttons[i].removeAttribute('aria-hidden');
+ }
+ if(!reduce)await sleep(TOPIC_ENTER_MS);
+ if(!still())return;
+ round.themeReady=true;
+ buttons.forEach(b=>b.disabled=false);
+ dialogue('Escoge un tema.',()=>{},false);
 }
 const halfWait=ms=>Math.round(ms/2);
-const ANSWER_FLIP_MS=520; // Coincide con answer-turn en studio.css.
+const ANSWER_OLD_MS=520; // Mantiene las pausas de inicio a inicio.
+const ANSWER_OUT_MS=300,ANSWER_IN_MS=420; // Coinciden con studio.css.
 function sceneWait(ms,protectedMs=0){
  const previous=Math.round(ms*2/3);
  return protectedMs+halfWait(Math.max(0,previous-protectedMs));
@@ -192,19 +211,19 @@ function openQuestion(i){
  });
 }
 async function showOptions(round){
- round.state='options';round.visibleOptions=0;round.showPrompt=false;round.flipping=null;
+ round.state='options';round.visibleOptions=0;round.showPrompt=false;
  paintQuestion();
-
- if(S!==round||round.state!=='options')return;
  const timing=optionScenes[round.round===8?'final':round.round>=5?'middle':'early'];
+ const still=()=>S===round&&round.state==='options';
+ const reduce=reducedMotion();
+ const duration=reduce?0:ANSWER_OUT_MS+ANSWER_IN_MS;
+ await sleep(sceneWait(timing.first));
  for(let i=0;i<round.answers.length;i++){
-  await sleep(i===0?sceneWait(timing.first):sceneWait(timing.between,ANSWER_FLIP_MS));
-  if(S!==round||round.state!=='options')return;
-  round.visibleOptions=i+1;round.flipping=i;paintQuestion();
+  if(!still()||!await turnAnswer(round,i,still,reduce))return;
+  const wait=sceneWait(i===round.answers.length-1?timing.last:timing.between,ANSWER_OLD_MS);
+  await sleep(Math.max(0,wait-duration));
  }
- await sleep(sceneWait(timing.last,ANSWER_FLIP_MS));
- if(S!==round||round.state!=='options')return;
- round.flipping=null;paintQuestion();
+ if(!still())return;
  const stillShowingOptions=()=>S===round&&round.state==='options';
  const prepare=()=>{
   if(!stillShowingOptions())return;
@@ -214,6 +233,26 @@ async function showOptions(round){
  };
  if(round.round===1)dialogue('Dejad siempre una trampilla vacía.',prepare);
  else prepare();
+}
+async function turnAnswer(round,i,still,reduce){
+ const find=()=>$('.tray[data-drop="'+i+'"] .answer');
+ const panel=find();
+ if(!panel)return false;
+ if(!reduce){panel.classList.add('answer-turn-out');await sleep(ANSWER_OUT_MS);}
+ if(!still())return false;
+ // Re-query in case device rotation rebuilt the stage during the flip.
+ const target=find();
+ if(!target)return false;
+ round.visibleOptions=i+1;
+ const text=target.lastElementChild;
+ text.textContent=round.answers[i].text;text.removeAttribute('aria-hidden');
+ target.classList.remove('answer-covered','answer-turn-out');
+ if(!reduce){
+  target.classList.add('answer-flip');await sleep(ANSWER_IN_MS);
+  if(!still())return false;
+  target.classList.remove('answer-flip');
+ }
+ return still();
 }
 const questionSegmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter('es',{granularity:'grapheme'}):null;
 function questionHeading(round){
@@ -296,7 +335,7 @@ function paintQuestion(){
  const active=canBet(),results=S.state==='shown',revealed=S.state==='shown',closed=S.state==='reveal'||revealed;
  const n=S.answers.length;
  shell('<div class="studio question-studio"><section class="video-wall"><p class="eyebrow">'+esc(S.q.t)+(S.round===8?' · TODO O NADA':'')+'</p>'+questionHeading(S)+'</section><div class="desk"><div class="traps n'+n+'">'+S.answers.map((x,i)=>{
- const covered=S.state==='options'&&i>=S.visibleOptions,flip=S.state==='options'&&S.flipping===i;
+ const covered=S.state==='options'&&i>=S.visibleOptions;
  const state=S.doors?.[i]||'', focus=S.focusDoors?.includes(i)?' last-pair':'';
  const label=String.fromCharCode(65+i);
  const fallen=state==='fallen',amount=money(S.alloc[i]);
@@ -304,7 +343,7 @@ function paintQuestion(){
  const meta=fallen?'':'<span class="money">'+amount+'</span>'+
   (active?'<button class="place" data-act="drop" data-i="'+i+'" aria-label="Colocar en '+esc(x.text)+'">Colocar</button>':
    closed?'<span class="trap-state">'+(state==='saved'?'Correcta':state==='opening'?'Abriendo':'Cerrada')+'</span>':'');
- return '<article class="tray '+state+focus+'" data-drop="'+i+'"><div class="answer'+(covered?' answer-covered':flip?' answer-flip':'')+'"><span class="letter" aria-hidden="true">'+label+'</span><span'+(covered?' aria-hidden="true"':'')+'>'+(covered?'◆ ATRAPA <b>UN PASTÓN</b>':esc(x.text))+'</span></div><div class="pad"><div class="well"></div><div class="shutter"></div><div class="lip"></div><div class="floor-money">'+stack(i,S.alloc[i],!active&&!(collecting&&state==='saved'),fallen)+'</div><span class="pad-letter" aria-hidden="true">'+label+'</span>'+loss+'</div><div class="tray-meta">'+meta+'</div></article>';
+ return '<article class="tray '+state+focus+'" data-drop="'+i+'"><div class="answer'+(covered?' answer-covered':'')+'"><span class="letter" aria-hidden="true">'+label+'</span><span'+(covered?' aria-hidden="true"':'')+'>'+(covered?'◆ ATRAPA <b>UN PASTÓN</b>':esc(x.text))+'</span></div><div class="pad"><div class="well"></div><div class="shutter"></div><div class="lip"></div><div class="floor-money">'+stack(i,S.alloc[i],!active&&!(collecting&&state==='saved'),fallen)+'</div><span class="pad-letter" aria-hidden="true">'+label+'</span>'+loss+'</div><div class="tray-meta">'+meta+'</div></article>';
  }).join('')+'</div>'+
  ('<div class="reserve money-shelf'+(transfer?' between-rounds':'')+(revealed&&!transfer?' shelf-ended':'')+'" data-drop="-1"><span class="reserve-label">'+(transfer?'Para la próxima pregunta':'Reserva')+' <b>'+money(S.reserve)+'</b></span><div class="shelf-cash"><span class="upright-piles cash-sizer" style="--pile-count:4" aria-hidden="true"><span class="pile"></span></span>'+stack(-1,S.reserve,!active)+'</div><div class="shelf-actions">'+(active?'<button data-act="drop" data-i="-1">Devolver aquí</button><label class="quick">Mover <select id="qty"><option value="1">1 fajo</option><option value="5">5 fajos</option><option value="all">Todos</option></select></label>'+(selectedUnit!==null?'<button type="button" data-act="rotate">Girar fajo</button>':''):collecting?'<button type="button" class="quiet" id="collect-cash" data-act="collect" data-i="'+S.doors.indexOf('saved')+'">Recoger fajos</button>':transfer&&S.reserve===S.total?'<span class="collected-note">Listo para la siguiente pregunta</span>':'')+'</div></div>')+'<span class="desk-edge" aria-hidden="true"></span></div></div>'+
  '<p class="feedback'+(revealed?' sr-only':'')+'" aria-live="polite">'+esc(S.feedback)+'</p>',true);
