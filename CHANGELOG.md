@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.54 · 15 de diciembre de 2026
+- Ocho preguntas nuevas de emisiones de Antena 3, con su ronda original: seis de la ronda 1, una de la ronda 2 y una de la ronda 7.
+- 143 preguntas en total. Por ronda: 20, 18, 13, 16, 14, 8, 21 y 33. Se conservan las preguntas, los perfiles y el sorteo anteriores.
+
 ## 0.53 · 14 de diciembre de 2026
 - El marcador conserva su diseño. Las rondas superadas muestran un fajo inclinado, con cinta granate, en lugar de la miniatura anterior y el número. Referencia: la emisión de Omar y Miriam, 03:15.
 
