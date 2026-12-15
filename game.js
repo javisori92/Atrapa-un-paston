@@ -42,14 +42,14 @@ function speak(t,done=()=>{},started=()=>{}){
   let timeout;function finish(){if(token!==voiceToken)return;voiceToken++;clearTimeout(timeout);done();}
   try{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const voices=speechSynthesis.getVoices();u.voice=voices.find(v=>v.lang.toLowerCase()==='es-es')||voices.find(v=>v.lang.startsWith('es'))||null;u.onstart=started;u.onend=finish;u.onerror=finish;timeout=setTimeout(finish,Math.min(19000,4500+t.length*100));speechSynthesis.speak(u);}catch{finish();}
 }
-let advanceDialogue=null,noticeTimer=0;
+let advanceDialogue=null;
 function closeDialogue(){
- advanceDialogue=null;clearTimeout(noticeTimer);noticeTimer=0;
+ advanceDialogue=null;
  const card=$('#host-dialog .dialog-card');
  if(card){card.classList.remove('speaking','timed-notice');card.removeAttribute('tabindex');card.disabled=true;card.replaceChildren();}
  const live=$('#host-dialog-live');if(live)live.textContent='';
 }
-function dialogue(text,onAdvance=()=>{},required=true){
+function dialogue(text,onAdvance=()=>{},required=true,visualOnly=false){
  closeDialogue();
  const card=$('#host-dialog .dialog-card');
  if(!card||!text){onAdvance();return;}
@@ -57,22 +57,12 @@ function dialogue(text,onAdvance=()=>{},required=true){
  tag.className='dialog-label';tag.textContent='Presentador';
  words.className='dialog-words';words.textContent=text;
  cue.className=required?'dialog-next dialog-next--advance':'dialog-next';cue.textContent=required?'▸':'✕';cue.setAttribute('aria-hidden','true');
- card.replaceChildren(tag,words,cue);
+ if(visualOnly)card.replaceChildren(words,cue);else card.replaceChildren(tag,words,cue);
  card.setAttribute('aria-label',(required?'Continuar: ':'Cerrar aviso: ')+text);
  card.disabled=false;card.classList.add('speaking');
- const live=$('#host-dialog-live');if(live)live.textContent=text;
+ const live=$('#host-dialog-live');if(live&&!visualOnly)live.textContent=text;
  advanceDialogue=()=>{hush();closeDialogue();onAdvance();};
- speak(text);
-}
-// Los avisos que se oyen con el reloj en marcha no detienen ni interceptan la apuesta.
-function timedHostNotice(key,ms=2000,custom=''){
- const line=custom||hostLine(key);
- if(!line)return;
- dialogue(line,()=>{},false);
- const card=$('#host-dialog .dialog-card');
- card?.classList.add('timed-notice');card?.setAttribute('tabindex','-1');
- const pending=advanceDialogue;
- noticeTimer=setTimeout(()=>{if(advanceDialogue===pending){hush();closeDialogue();}},ms);
+ if(!visualOnly)speak(text);
 }
 $('#host-dialog .dialog-card')?.addEventListener('click',()=>advanceDialogue?.());
 function voiceButton(){const b=$('#voice');b.textContent='Locución: '+(db.voice?'sí':'no');b.setAttribute('aria-pressed',String(db.voice));}
@@ -155,9 +145,9 @@ function choose(){
  root.scrollTop=0;selected=null;selectedUnit=null;S.state='round-score';S.themeReady=false;
  const incoming=S,roundNo=S.round;
  roundScoreboard(incoming);
- dialogue(roundNo===1?'¡Bienvenidos a Atrapa un pastón! ¿Hasta dónde seréis capaces de llegar?':'Pulsa para continuar.',()=>{
+ dialogue(roundNo===1?'¡Bienvenidos a Atrapa un pastón! ¿Hasta dónde seréis capaces de llegar?':'Continuar',()=>{
   if(S===incoming&&S.state==='round-score'&&S.round===roundNo)showRoundTopics();
- });
+ },true,roundNo!==1);
 }
 function showRoundTopics(){
  S.state='choose';
@@ -197,7 +187,7 @@ function openQuestion(i){
   round.answers=shuffle(round.q.a.map((text,i)=>({text,correct:i===round.q.c,original:i})));
   round.alloc=round.answers.map(()=>0);round.reserve=round.total;round.placements={};round.padRatios={};round.focusDoors=null;
   round.fajos={[-1]:round.carry??Array.from({length:round.total},(_,k)=>k),...Object.fromEntries(round.alloc.map((_,k)=>[k,[]]))};
-  round.doors=null;round.landing=null;round.reminded={};round.lastRedistribution=null;round.feedback='';round.qty=1;round.closedAt=null;round.end=null;
+  round.doors=null;round.landing=null;round.lastRedistribution=null;round.feedback='';round.qty=1;round.closedAt=null;round.end=null;
   showOptions(round);
  });
 }
@@ -277,7 +267,7 @@ function readQuestion(round){
 }
 function startClock(){
  if(S?.state!=='reading'||!S.showPrompt||!S.readDone||S.questionTyped!==S.questionLetters.length)return;
- clearTimeout(S.readTimer);S.state='bet';S.end=Date.now()+60000;syncOrientation();
+ clearTimeout(S.readTimer);hush();closeDialogue();S.state='bet';S.end=Date.now()+60000;syncOrientation();
  const stage=$('.stage'),clock=$('#clock');
  stage.classList.remove('opening-options');stage.classList.add('bet-lit');
  clock.classList.remove('clock-hidden');clock.classList.add('ticking');
@@ -291,28 +281,7 @@ function setTvClock(left){
  if(out.textContent!==t){out.textContent=t;out.setAttribute('aria-label','Tiempo restante: '+seconds+' segundos');}
 }
 function updateClock(){if(S?.state!=='bet'||S.rotatedAt!==undefined)return;const left=Math.max(0,S.end-(S.rotatedAt??Date.now()));setTvClock(left);$('#progress').value=left/1000;$('.stage').classList.toggle('last-seconds',left>0&&left<=10000);
- if(left===0){resolve();return;}
- betHostNotice(S,left);
-}
-function betHostNotice(round,left){
- if(advanceDialogue||drag)return;
- const seen=round.reminded??={};
- if(left<=5000&&left>4100&&!seen.fiveSeconds){
-  seen.fiveSeconds=true;timedHostNotice('fiveSeconds',1450);return;
- }
- // Juan y Emérito oyeron esta aclaración mientras apostaban por el SOS.
- if(left<=13000&&left>7500&&!seen.questionReminder&&round.q.id==='em-261474ed71505455'&&
-    round.answers.some((answer,i)=>answer.original===1&&round.alloc[i]>0)){
-  seen.questionReminder=true;timedHostNotice('questionReminder',2500);return;
- }
- // Recordatorio de colocación ante una pila alta, solo una vez por partida.
- if(left<=22000&&left>14500&&!round.stackCarePlayed&&round.alloc.some(n=>n>=18)){
-  round.stackCarePlayed=true;timedHostNotice('stackCare',2600);return;
- }
- if(left<=34000&&left>24500&&!seen.liveBetContext){
-  const line=hostFlow.during({alloc:round.alloc,reserve:round.reserve,moved:Date.now()-(round.lastRedistribution??-Infinity)<6000},money);
-  if(line){seen.liveBetContext=true;timedHostNotice('liveBetContext',3600,line);}
- }
+ if(left===0)resolve();
 }
 
 function canCollect(){return S?.state==='shown'&&S.canContinue&&S.round<8&&S.total>0&&S.reserve<S.total;}

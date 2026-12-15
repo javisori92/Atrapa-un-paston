@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.55 · 15 de diciembre de 2026
+- Durante el minuto de apuesta no hay locución ni bocadillos del presentador. Se conservan las indicaciones de validación solo si se intenta una acción no permitida.
+- En el marcador entre rondas, Continuar es un control visual. El presentador no lo lee ni se etiqueta como diálogo.
+
 ## 0.54 · 15 de diciembre de 2026
 - Ocho preguntas nuevas de emisiones de Antena 3, con su ronda original: seis de la ronda 1, una de la ronda 2 y una de la ronda 7.
 - 143 preguntas en total. Por ronda: 20, 18, 13, 16, 14, 8, 21 y 33. Se conservan las preguntas, los perfiles y el sorteo anteriores.
