@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.56 · 15 de diciembre de 2026
+- Al cerrar, el presentador repasa el importe y el nombre de cada opción con dinero y alterna cuatro frases de resolución sin repetirlas seguidas. No adelanta el acierto. En la final mantiene la pausa de suspense.
+- Pantallas de respuesta sin lectura en voz alta. Una sola entrada al enunciado, recordatorio en la séptima y explicaciones comprobadas solo después del resultado. Sigue sin haber intervenciones durante el minuto de apuesta.
+
 ## 0.55 · 15 de diciembre de 2026
 - Durante el minuto de apuesta no hay locución ni bocadillos del presentador. Se conservan las indicaciones de validación solo si se intenta una acción no permitida.
 - En el marcador entre rondas, Continuar es un control visual. El presentador no lo lee ni se etiqueta como diálogo.

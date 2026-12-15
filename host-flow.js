@@ -23,36 +23,41 @@ window.HOST_FLOW=(()=>{
  function questionIntro(answerCount){
   const count=({2:'dos',3:'tres',4:'cuatro'})[answerCount];
   return variant('questionIntro',[
-   'Y la pregunta es esta.',
-   'Vamos a conocer la pregunta.',
-   'Veamos la pregunta que tiene una de estas '+count+' respuestas.'
+   'Y la pregunta es esta. ¿Estáis preparados?',
+   '¿Estáis preparados? Vamos a conocer la pregunta.',
+   'Una de estas '+count+' respuestas es la correcta. Vamos con la pregunta.'
   ]);
  }
  function intro(r){
   const turn=['Primera pregunta.', 'Segunda pregunta.', 'Tercera pregunta.', 'Cuarta pregunta.', 'Quinta pregunta.', 'Sexta pregunta.', 'Séptima pregunta.', 'Octava y última pregunta.'][r-1];
-  const rule=r===5?' A partir de ahora, tres opciones.':r===8?' Dos opciones. Todo o nada.':'';
+  const rule=r===5?' A partir de ahora, tres opciones.':r===7?' Si acertáis esta, estáis en la final.':r===8?' Dos opciones. Todo o nada.':'';
   return turn+rule;
  }
- function closed({r,alloc,missed,moved,early},cash,quote){
-  const occupied=alloc.filter(n=>n>0).length,placed=alloc.reduce((a,b)=>a+b,0);
-  let line='';
-  if(missed)line=cash(missed)+' se han quedado sin apostar.';
-  if(!occupied)return [quote,line].filter(Boolean).join(' ');
-  let strategy='';
-  if(r===8&&!missed)strategy=variant('finalBet',[cash(placed)+' a una sola respuesta.','Os lo jugáis todo: '+cash(placed)+'.']);
-  else if(occupied===1&&!missed)strategy=variant('allIn',['Todo a una respuesta: '+cash(placed)+'.','Os habéis jugado los '+cash(placed)+' a una sola opción.']);
-  else if(occupied>1)strategy=variant('split',['Habéis repartido el dinero entre '+(occupied===2?'dos':'tres')+' respuestas.','La apuesta queda repartida en '+(occupied===2?'dos':'tres')+' trampillas.']);
-  else strategy=cash(placed)+' en una sola respuesta.';
-  // Never infer hesitancy from a static split; comment on an observed move instead.
-  if(moved&&!early&&occupied>1&&!missed)strategy='Habéis movido dinero al final. '+strategy;
-  return [quote,line,strategy].filter(Boolean).join(' ');
+ function resolveCue(){
+  return variant('resolveCue',['Resolvemos.','Vamos a ver qué opción es la correcta.','Vamos a salir de dudas.','A ver qué pasa.']);
  }
- function during({alloc,reserve,moved},cash){
-  const occupied=alloc.filter(n=>n>0);
-  if(!occupied.length&&reserve)return 'Quedan por colocar '+cash(reserve)+'.';
-  if(moved&&occupied.length>1)return 'Habéis cambiado el reparto.';
-  if(occupied.length>1)return variant('liveSplit',['Repartís el dinero.','Tenéis dinero en varias respuestas.']);
-  return '';
+ function closed({r,alloc,answers,missed,moved,early},cash,quote){
+  const bets=answers.flatMap((answer,i)=>alloc[i]>0?[{name:answer.text,units:alloc[i]}]:[]);
+  const list=bets.map(({name,units})=>cash(units)+' en «'+name+'»');
+  const join=list.length<2?list[0]:list.slice(0,-1).join(', ')+' y '+list.at(-1);
+  const stake=bets.length===0?'No habéis apostado en ninguna opción.':
+   r===8&&!missed?'Os lo jugáis todo: '+join+'.':
+   'Habéis apostado '+join+'.';
+  const swap=moved&&!early&&bets.length>0?'Habéis cambiado la apuesta al final.':'';
+  const unplaced=missed?cash(missed)+' se han quedado sin apostar.':'';
+  return [quote,swap,stake,unplaced,resolveCue()].filter(Boolean).join(' ');
+ }
+ // Hechos verificados en los cortes oficiales asociados al enunciado.
+ // Se usan solo tras mostrar la respuesta; las demás preguntas no se rellenan.
+ const why={
+  'em-41ef767a98581bb5':['Aspirador eléctrico','El aspirador eléctrico ya se usaba en los años veinte, antes de que llegara la nevera con congelador.'],
+  'em-cc9b7a0ae51aa3be':['Por favor, por favor','Es una expresión de cortesía china; no procede del sonido de las copas.'],
+  'em-261474ed71505455':['El hundimiento del Titanic','La señal SOS se adoptó en 1906. El Titanic se hundió en 1912.']
+ };
+ function explanation(question,correct){
+  if(!question||!Object.hasOwn(why,question.id))return '';
+  const [answer,text]=why[question.id];
+  return correct===answer?text:'';
  }
  function fallen(n,cash){
   return n>0?variant('fallen',['Se van '+cash(n)+'.',cash(n)+' perdidos.']):'';
@@ -65,5 +70,5 @@ window.HOST_FLOW=(()=>{
   const keepLine=keep===1?'Seguís con '+cash(keep)+'.':variant('carry',['Seguís en juego con '+cash(keep)+'.','Pasáis a la siguiente pregunta con '+cash(keep)+'.']);
   return [unspoken>0?'Se van '+cash(unspoken)+'.':'',reaction,keepLine,quote].filter(Boolean).join(' ');
  }
- return {intro,revealOptions,questionIntro,closed,during,fallen,outcome};
+ return {intro,revealOptions,questionIntro,closed,fallen,outcome,explanation};
 })();

@@ -209,10 +209,7 @@ async function showOptions(round){
  const prepare=()=>{
   if(!stillShowingOptions())return;
   dialogue(hostFlow.questionIntro(round.answers.length),()=>{
-   if(!stillShowingOptions())return;
-   dialogue('¿Estáis preparados?',()=>{
-    if(stillShowingOptions())readQuestion(round);
-   });
+   if(stillShowingOptions())readQuestion(round);
   });
  };
  if(round.round===1)dialogue('Dejad siempre una trampilla vacía.',prepare);
@@ -529,13 +526,13 @@ async function resolve(manual=false){
  const correct=round.answers.findIndex(x=>x.correct), initial=round.total, keep=round.alloc[correct]||0, missed=round.reserve;
  const moved=round.closedAt-(round.lastRedistribution??-Infinity)<8000;
  const closeLine=manual?'Paramos el tiempo.':hostLine('first',false);
- if(!await beat(round,hostFlow.closed({r:round.round,alloc:round.alloc,missed,moved,early:manual},money,closeLine)))return;
+ if(!await beat(round,hostFlow.closed({r:round.round,alloc:round.alloc,answers:round.answers,missed,moved,early:manual},money,closeLine)))return;
  if(missed){round.reserve=0;paintQuestion();}
  const wrong=round.answers.map((_,i)=>i).filter(i=>i!==correct);
  const order=revealOrder(round,wrong), scene=revealScenes[round.round-1];
  const early=order.slice(0,-1), rival=order.at(-1);
  const together=early.length>=2&&(early.slice(0,2).every(i=>!round.alloc[i])||Math.random()<.54);
- let lostAnnounced=0;
+ let lostAnnounced=missed;
  const groups=together?[early.slice(0,2),...early.slice(2).map(i=>[i])]:early.map(i=>[i]);
  for(const [index,g] of groups.entries()){
   if(!await suspenseHold(round,index===0?scene.first:scene.middle??8500))return;
@@ -553,8 +550,7 @@ async function resolve(manual=false){
   }
  }
  round.focusDoors=[correct,rival].sort((a,b)=>a-b);
- const recap=hostLine(round.round===8?'finalPair':'endPair')||hostLine('endPair');
- if(!await beat(round,recap))return;
+ paintQuestion();
  // El silencio deja ver la mesa antes del golpe, sin otra frase que delate el resultado.
  if(!await suspenseHold(round,scene.quick&&round.alloc[rival]>=keep*2?scene.quick:scene.last))return;
  round.doors[rival]='opening';paintQuestion();
@@ -563,7 +559,7 @@ async function resolve(manual=false){
  round.focusDoors=null;round.doors[rival]='fallen';
  round.doors[correct]='saved';round.state='shown';round.total=keep;round.reserve=0;round.fajos[-1]=[];
  const outro=hostLine(keep?(round.round===8?'win':'survive'):'lose',false);
- round.description=hostFlow.outcome({r:round.round,initial,keep,announced:lostAnnounced},money,outro);
+ round.description=[hostFlow.outcome({r:round.round,initial,keep,announced:lostAnnounced},money,outro),hostFlow.explanation(round.q,round.answers[correct].text)].filter(Boolean).join(' ');
  round.feedback=(initial>keep?'Dinero perdido: '+money(initial-keep)+'. ':'')+'Respuesta correcta: '+round.answers[correct].text+'.';
  if(!keep||round.round===8)recordGame();
  paintQuestion();dialogue(round.description,()=>{if(S===round&&round.state==='shown'){round.canContinue=true;paintQuestion();}});
