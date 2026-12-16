@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.58 · 16 de diciembre de 2026
+- Añadidas tres preguntas de emisiones oficiales: dos en ronda 1 y una en ronda 5. Banco: 146 preguntas, repartidas en 22, 18, 13, 16, 15, 8, 21 y 33. Se conservan las preguntas anteriores y la rotación.
+
 ## 0.57 · 15 de diciembre de 2026
 - El presentador anuncia los temas; aparecen de uno en uno con un segundo de separación. Tras el segundo dice «Escoge un tema» y ambos quedan disponibles sin otro toque de confirmación.
 - Las respuestas giran mostrando primero la cara cerrada y luego el texto, con un giro más suave y sin lectura añadida. Se conservan las pausas entre giros y se respeta Reducir movimiento.
