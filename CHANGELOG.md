@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.59 · 16 de diciembre de 2026
+- Cinco preguntas cotejadas con emisiones oficiales de Antena 3: dos en ronda 1, dos en ronda 3 y una en la final. Total: 151 (24, 18, 15, 16, 15, 8, 21 y 34). Se mantiene la rotación y la ronda original de cada pregunta.
+
 ## 0.58 · 16 de diciembre de 2026
 - Añadidas tres preguntas de emisiones oficiales: dos en ronda 1 y una en ronda 5. Banco: 146 preguntas, repartidas en 22, 18, 13, 16, 15, 8, 21 y 33. Se conservan las preguntas anteriores y la rotación.
 
