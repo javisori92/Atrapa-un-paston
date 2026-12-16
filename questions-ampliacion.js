@@ -138,3 +138,10 @@ window.TV.push(
  {"id":"em-07195963a7a8ff01","r":3,"t":"Cine","q":"En febrero de 2023, ¿qué pareja no había protagonizado junta una película?","a":["Jennifer Aniston y Brad Pitt","Demi Moore y Bruce Willis","Clara Lago y Dani Rovira","Lauren Bacall y Humphrey Bogart"],"c":0,"s":"https://www.antena3.com/programas/millon/mejores-momentos/bandazo-carla-ultimo-segundo-tension_2023020163dae501bf44120001a9702d.html","editorial":true},
  {"id":"em-eef68e94a63e6842","r":8,"t":"Reyes","q":"¿Quién reinó en España durante más años?","a":["Felipe IV","Carlos II"],"c":0,"s":"https://www.antena3.com/programas/millon/antonio-manuel-pregunta-final_20110218574720084beb287180b98abf.html","editorial":false}
 );
+
+/* 0.60: emisiones oficiales (ronda original). */
+window.TV.push(
+ {"id":"em-1af9be36f02ad6cf","r":2,"t":"Empresas","q":"En febrero de 2026, ¿en cuál de estas entidades trabajaba más gente?","a":["Renfe","Museo del Prado","Correos","Redacción de Atrapa un millón"],"c":2,"s":"https://www.antena3.com/programas/millon/paula-carla-pierden-medio-millon-euros-culpa-renfe-teniamos-muy-claro_202602146990e9a79243cc133c48f16a.html","editorial":true},
+ {"id":"em-10dd0be9983ab539","r":2,"t":"Fútbol","q":"¿Con qué apodo se conoce a los aficionados del Sevilla FC?","a":["Colchoneros","Palanganas","Merengues","Leones"],"c":1,"s":"https://www.antena3.com/programas/millon/futbol-provoca-crisis-esta-pareja-atrapa-millon-atletico-madrid-ella-merengue-total_2026031469b5de0d6cf703292f70a7d3.html","editorial":false},
+ {"id":"em-102969e4a2f085c2","r":7,"t":"Geografía","q":"¿Cuál de estos nombres corresponde a un río de Canadá?","a":["No","Hay","Dos sin tres"],"c":1,"s":"https://www.antena3.com/programas/millon/que-curiosa-pregunta-que-desconcierta-concursantes-juanra-bonet_2024022465da65b582085c0001993da0.html","editorial":true}
+);
