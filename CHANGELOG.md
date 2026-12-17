@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.61 · 17 de diciembre de 2026
+- Tres preguntas verificadas de emisiones de Antena 3: dos de ronda 3 y una de la final. Total: 157 (24, 20, 17, 16, 15, 8, 22 y 35). La final alcanza su objetivo. Se preservan las preguntas anteriores y la rotación.
+
 ## 0.60 · 16 de diciembre de 2026
 - Tres preguntas verificadas de emisiones de Antena 3: dos en ronda 2 y una en ronda 7. Total: 154 (24, 20, 15, 16, 15, 8, 22 y 34). Se conservan las preguntas anteriores y la rotación.
 

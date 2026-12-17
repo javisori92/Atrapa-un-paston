@@ -145,3 +145,10 @@ window.TV.push(
  {"id":"em-10dd0be9983ab539","r":2,"t":"Fútbol","q":"¿Con qué apodo se conoce a los aficionados del Sevilla FC?","a":["Colchoneros","Palanganas","Merengues","Leones"],"c":1,"s":"https://www.antena3.com/programas/millon/futbol-provoca-crisis-esta-pareja-atrapa-millon-atletico-madrid-ella-merengue-total_2026031469b5de0d6cf703292f70a7d3.html","editorial":false},
  {"id":"em-102969e4a2f085c2","r":7,"t":"Geografía","q":"¿Cuál de estos nombres corresponde a un río de Canadá?","a":["No","Hay","Dos sin tres"],"c":1,"s":"https://www.antena3.com/programas/millon/que-curiosa-pregunta-que-desconcierta-concursantes-juanra-bonet_2024022465da65b582085c0001993da0.html","editorial":true}
 );
+
+/* 0.61: emisiones oficiales (ronda original). */
+window.TV.push(
+ {"id":"em-52f50f9dacccd111","r":3,"t":"Geografía","q":"¿En qué país está Baja California?","a":["Estados Unidos","España","México","Brasil"],"c":2,"s":"https://www.antena3.com/programas/millon/pierden-75000-estados-unidos_20120124571e7c324beb287a291a70eb.html","editorial":true},
+ {"id":"em-0f3ea97fb0f34dd8","r":3,"t":"Alimentación","q":"¿Qué libera una cebolla al cortarla que nos hace llorar?","a":["Agua oxigenada","Gas","Polvo","Amoniaco"],"c":1,"s":"https://www.antena3.com/programas/millon/jorge-pierde-todos-regalos-cebolla_20111223571ee8554beb287a291b5710.html","editorial":false},
+ {"id":"em-58b2bdac5ee8bfb5","r":8,"t":"España","q":"¿Cuál de estos es un municipio de Castilla-La Mancha?","a":["Amarillo","Chillón"],"c":1,"s":"https://www.antena3.com/programas/millon/pueblo-chillon-tio-sobrina-ganan-20000-euros-atrapa-millon_20121128571dff5d4beb287a2919c2d9.html","editorial":false}
+);
