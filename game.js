@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), root=$('#app');
 const key='atrapa-millon-javi-v1';
-let db={profiles:[],current:'',custom:[],records:[],rotation:{},voice:false}, storageOK=true, S=null, ticker=0, selected=null, selectedUnit=null, pointedUnit=null, drag=null, voiceToken=0;
+let db={profiles:[],current:'',custom:[],records:[],rotation:{},voice:false}, storageOK=true, S=null, ticker=0, selected=null, selectedUnit=null, voiceToken=0;
 try {db={...db,...JSON.parse(localStorage.getItem(key)||'{}')};} catch {storageOK=false;}
 function save(){try{localStorage.setItem(key,JSON.stringify(db));}catch{storageOK=false;}}
 const id=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+Math.random().toString(36).slice(2);
@@ -323,8 +323,9 @@ function updateClock(){if(S?.state!=='bet'||S.rotatedAt!==undefined)return;const
 function canCollect(){return S?.state==='shown'&&S.canContinue&&S.round<8&&S.total>0&&S.reserve<S.total;}
 function stashWinnings(from,unit=null,all=false){
  if(!canCollect()||S.doors[from]!=='saved'||!S.alloc[from])return;
- const origin=S.fajos[from],n=all?origin.length:1;
- const at=origin.indexOf(unit),taking=all?origin:at<0?origin.slice(-1):[unit];
+ const origin=S.fajos[from],free=origin.filter(id=>!inHand(id));
+ if(!free.length||(unit!==null&&!free.includes(unit)))return;
+ const taking=all?free:unit===null?free.slice(-1):[unit],n=taking.length;
  S.fajos[from]=origin.filter(id=>!taking.includes(id));S.fajos[-1]=S.fajos[-1].concat(taking);
  placeBills(S,-1,taking);S.alloc[from]-=n;S.reserve+=n;S.landing={to:-1,n};selected=null;selectedUnit=null;
  paintQuestion();
@@ -354,6 +355,7 @@ function paintQuestion(){
  stage.classList.toggle('final-pair',Boolean(S.focusDoors));
  stage.classList.toggle('round-ended',results);
  stage.classList.toggle('opening-options',S.state==='options'||S.state==='reading');
+ refreshDrags();
  if(S.state==='reading')$('#qty').value=S.qty;
  if(S.state==='bet'){$('#qty').value=S.qty;const left=Math.max(0,S.end-(S.rotatedAt??Date.now()));setTvClock(left);$('#progress').value=left/1000;stage.classList.add('bet-lit');stage.classList.toggle('last-seconds',left<=10000);}
  else if(closed){setTvClock(S.lockRemaining??0);$('#progress').value=(S.lockRemaining??0)/1000;stage.classList.add('locked');}
@@ -451,17 +453,18 @@ function stack(i,n,disabled=false,fallen=false){
 const available=i=>i===-1?S.reserve:S.alloc[i];
 function move(from,to,unit=selectedUnit,one=false,drop=null){if(!canBet()||S.rotatedAt!==undefined||!available(from))return; if(S.state==='bet'&&Date.now()>=S.end){resolve();return;}
  if(from===to){
-  if(to<0||!drop||!S.fajos[to].includes(unit))return;
+  if(to<0||!drop||inHand(unit)||!S.fajos[to].includes(unit))return;
   S.fajos[to]=S.fajos[to].filter(id=>id!==unit).concat(unit);
   placeBills(S,to,[unit],drop);S.landing=null;selected=null;selectedUnit=null;paintQuestion();return;
  }
- const n=one?1:S.qty==='all'?available(from):Math.min(available(from),+S.qty);
+ const origin=S.fajos[from],dest=S.fajos[to],free=origin.filter(id=>!inHand(id));
+ if(!free.length||(one&&!free.includes(unit)))return;
+ const n=one?1:S.qty==='all'?free.length:Math.min(free.length,+S.qty);
  const a=[...S.alloc];let res=S.reserve;
  if(from<0)res-=n;else a[from]-=n;
  if(to<0)res+=n;else a[to]+=n;
  if(a.every(x=>x>0)){S.feedback='Deja al menos una trampilla vacía.';paintQuestion();return;}
- const origin=S.fajos[from], dest=S.fajos[to];
- const at=origin.indexOf(unit), taking=at<0?origin.slice(-n):[unit,...(n>1?origin.filter(x=>x!==unit).slice(1-n):[])];
+ const at=free.indexOf(unit), taking=at<0?free.slice(-n):[unit,...(n>1?free.filter(x=>x!==unit).slice(1-n):[])];
  if(from>=0&&to>=0)S.lastRedistribution=Date.now();
  S.fajos[from]=origin.filter(x=>!taking.includes(x));S.fajos[to]=dest.concat(taking);placeBills(S,to,taking,drop);
  const focus=`[data-act="drop"][data-i="${to}"]`;const wasKeyboard=document.activeElement?.matches(':focus-visible'); S.alloc=a;S.reserve=res;S.landing={to,n};S.feedback='';selected=null;selectedUnit=null;paintQuestion(); if(wasKeyboard)$(focus)?.focus();}
@@ -606,12 +609,16 @@ async function resolve(manual=false){
 function recordGame(){if(S.recorded)return;S.recorded=true;db.records.push({p:db.current,cash:S.round===8?S.total:0,round:S.round,at:Date.now()});save();}
 function result(){hush();closeDialogue();root.innerHTML='<section class="sheet result"><p class="eyebrow">'+(S.total?'PREMIO FINAL':'FIN DE PARTIDA')+'</p><h2>'+esc(profile()?.name||'Resultado')+'</h2><p class="total">'+money(S.total)+'</p><p>Has llegado a la pregunta '+S.round+' de 8.</p><div class="bottom"><button class="gold" data-act="again">Jugar otra vez</button><button class="quiet" data-act="records">Ver récords</button><button class="quiet" data-act="home">Menú principal</button></div></section>';}
 function start(){if(!profile()){profiles();return;}const questions=bank();if(Array.from({length:8},(_,i)=>i+1).some(r=>new Set(questions.filter(q=>q.r===r).map(q=>rotation.canonical(q.t))).size<2)){root.insertAdjacentHTML('beforeend','<p class="feedback">El banco necesita al menos dos temas distintos con preguntas válidas en cada ronda.</p>');return;}S={round:1,total:40,state:'choose'};choose();}
-let suppress=0;
-function dragGhost(d,one=false){
+// Capture on the persistent root: painting a wager replaces its child buttons.
+const carries=new Map(), contacts=new Map(), handledClicks=new Map();
+const inHand=unit=>[...carries.values()].some(d=>d.unit===unit);
+const canCarry=()=>canBet()||canCollect();
+function dragGhost(d){
  d.ghost?.remove();
  d.fromNote?.classList.remove("lifted");
  const g=document.createElement('span');g.className='cash-ghost';
- const n=one||canCollect()?1:S.qty==='all'?available(d.from):Math.min(available(d.from),+S.qty);
+ const count=S.fajos[d.from].filter(id=>id===d.unit||!inHand(id)).length;
+ const n=d.one?1:S.qty==='all'?count:Math.min(count,+S.qty);
  if(n===1&&d.fromNote){
   g.classList.add('single-carry');
   g.style.setProperty('--carry-w',d.fromNote.offsetWidth+'px');g.style.setProperty('--carry-h',d.fromNote.offsetHeight+'px');
@@ -641,54 +648,108 @@ function dropPoint(target,x,y,angle){
  return {x:clamp(x-r.left-2,dx,w-dx)/w,y:clamp(y-r.top-2,dy,h-dy)/h};
 }
 const contactAngle=(d)=>Math.atan2(d.second.y-d.py,d.second.x-d.px)*180/Math.PI;
-root.addEventListener('pointerdown',e=>{
- if(drag&&e.pointerType==='touch'&&drag.touch&&canBet()&&e.pointerId!==drag.p&&!drag.second){
-  if(!Number.isFinite(drag.unit))drag.unit=S.fajos[drag.from]?.at(-1);
-  if(!Number.isFinite(drag.unit))return;
-  drag.second={id:e.pointerId,x:e.clientX,y:e.clientY};drag.startAngle=contactAngle(drag);
-  drag.startTurn=billAngle(drag.unit);drag.twist=true;drag.el.setPointerCapture?.(e.pointerId);
-  dragGhost(drag,true);trackGhost(drag);return;
+function setHot(d,area){
+ const old=d.hot;
+ d.hot=area;
+ if(old&&old!==area&&![...carries.values()].some(other=>other.hot===old))old.classList.remove('hot');
+ area?.classList.add('hot');
+}
+function refreshDrags(){
+ for(const d of carries.values()){
+  d.fromNote=$('[data-stack="'+d.from+'"] [data-fajo="'+d.unit+'"]');
+  if(d.ghost?.classList.contains('single-carry'))d.fromNote?.classList.add('lifted');
+  if(d.ghost)setHot(d,document.elementFromPoint(d.px,d.py)?.closest('[data-drop]'));
  }
- const b=e.target.closest('button[data-stack]');
- if(!b||b.disabled||!(canBet()||canCollect())||!e.isPrimary||e.button!==0)return;
- const hit=e.target.closest('[data-fajo]');const note=hit||[...b.querySelectorAll('[data-fajo]')].at(-1);
- const rect=hit?.getBoundingClientRect(),unit=Number(note?.dataset.fajo??NaN);
- drag={fromNote:note,gripX:rect?e.clientX-rect.left-rect.width/2:0,gripY:rect?e.clientY-rect.top-rect.height/2:0,gripTurn:billAngle(unit),from:+b.dataset.stack,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,p:e.pointerId,touch:e.pointerType==='touch',unit,el:b};
- b.setPointerCapture?.(e.pointerId);
+}
+function releaseContact(id){
+ contacts.delete(id);
+ if(root.hasPointerCapture?.(id))root.releasePointerCapture(id);
+}
+function removeCarry(d){
+ carries.delete(d.p);
+ d.ghost?.remove();
+ d.fromNote?.classList.remove('lifted');
+ setHot(d,null);
+ releaseContact(d.p);
+ if(d.second)releaseContact(d.second.id);
+}
+function cleanupDrag(){for(const d of carries.values())removeCarry(d);}
+function suppressPick(id){handledClicks.set(id,Date.now()+500);}
+function pickWasHandled(e){
+ const now=Date.now();
+ for(const [id,until] of handledClicks)if(until<now)handledClicks.delete(id);
+ return e.detail>0&&(handledClicks.has(e.pointerId)||(e.pointerId===undefined&&handledClicks.size>0));
+}
+function pickStack(i,unit){
+ if(!canCarry()||inHand(unit))return;
+ if(canCollect()){stashWinnings(i,unit);return;}
+ if(selected===i&&selectedUnit===unit){selected=null;selectedUnit=null;}else{selected=i;selectedUnit=unit;}
+ S.landing=null;paintQuestion();$(`button[data-stack="${i}"]`)?.focus({preventScroll:true});
+}
+root.addEventListener('pointerdown',e=>{
+ if(!canCarry()||e.button!==0||contacts.has(e.pointerId))return;
+ const b=e.target.closest('button[data-stack]'),hit=e.target.closest('[data-fajo]');
+ const hitUnit=hit?Number(hit.dataset.fajo):null;
+ if(e.pointerType==='touch'&&canBet()){
+  // Different visible bills are independent. A second finger on the same
+  // bill (or immediately beside its floating copy) still rotates it.
+  const twist=[...carries.values()].find(d=>d.touch&&!d.second&&
+   (hitUnit===d.unit||(!b&&!e.target.closest('button,input,select,label')&&Math.hypot(e.clientX-d.px,e.clientY-d.py)<=42)));
+  if(twist){
+   twist.second={id:e.pointerId,x:e.clientX,y:e.clientY};
+   twist.startAngle=contactAngle(twist);twist.startTurn=billAngle(twist.unit);
+   contacts.set(e.pointerId,twist);root.setPointerCapture?.(e.pointerId);
+   if(!twist.ghost)dragGhost(twist);
+   trackGhost(twist);e.preventDefault();return;
+  }
+ }
+ if(!b||b.disabled||(hitUnit!==null&&inHand(hitUnit)))return;
+ const note=hit||[...b.querySelectorAll('[data-fajo]')].reverse().find(el=>!inHand(Number(el.dataset.fajo)));
+ if(!note)return;
+ const rect=hit?.getBoundingClientRect(),unit=Number(note.dataset.fajo),touch=e.pointerType==='touch';
+ if(!Number.isFinite(unit))return;
+ const d={fromNote:note,gripX:rect?e.clientX-rect.left-rect.width/2:0,gripY:rect?e.clientY-rect.top-rect.height/2:0,
+  gripTurn:billAngle(unit),from:+b.dataset.stack,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,
+  p:e.pointerId,touch,one:touch||canCollect(),unit,tapUnit:hitUnit};
+ carries.set(d.p,d);contacts.set(d.p,d);root.setPointerCapture?.(d.p);
+ e.preventDefault();
 });
 root.addEventListener('pointermove',e=>{
- const d=drag;if(!d||!d.el.isConnected||!(canBet()||canCollect()))return;
+ const d=contacts.get(e.pointerId);if(!d||!canCarry())return;
  if(d.second?.id===e.pointerId){d.second.x=e.clientX;d.second.y=e.clientY;}
- else if(e.pointerId===d.p){d.px=e.clientX;d.py=e.clientY;}
- else return;
+ else {d.px=e.clientX;d.py=e.clientY;}
  if(d.second&&Math.hypot(d.second.x-d.px,d.second.y-d.py)>=12){
   const turn=Math.round(((d.startTurn+contactAngle(d)-d.startAngle)%360+360)%360);
   (S.turns??={})[d.unit]=turn;
   d.ghost?.querySelector('.note')?.style.setProperty('--turn',turn+'deg');
-  d.el.querySelector('[data-fajo="'+d.unit+'"]')?.style.setProperty('--turn',turn+'deg');
+  d.fromNote?.style.setProperty('--turn',turn+'deg');
  }
  if(!d.ghost&&Math.hypot(d.px-d.x,d.py-d.y)<7)return;
  if(!d.ghost)dragGhost(d);
  trackGhost(d);
- const area=document.elementFromPoint(d.px,d.py)?.closest('[data-drop]');
- if(area!==d.hot){d.hot?.classList.remove('hot');area?.classList.add('hot');d.hot=area;}
+ setHot(d,document.elementFromPoint(d.px,d.py)?.closest('[data-drop]'));
 });
-function cleanupDrag(){if(!drag)return;drag.ghost?.remove();drag.fromNote?.classList.remove('lifted');drag.hot?.classList.remove('hot');drag=null;}
 root.addEventListener('pointerup',e=>{
- if(!drag)return;
- if(e.pointerId===drag.second?.id){drag.second=null;return;}
- if(e.pointerId!==drag.p)return;
- drag.px=e.clientX;drag.py=e.clientY;
- const {from,ghost,unit,twist}=drag,center=dragCenter(drag);
+ const d=contacts.get(e.pointerId);if(!d)return;
+ suppressPick(e.pointerId);
+ if(e.pointerId===d.second?.id){d.second=null;releaseContact(e.pointerId);return;}
+ d.px=e.clientX;d.py=e.clientY;
+ const {from,ghost,unit,one,tapUnit}=d,center=dragCenter(d);
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]');
  const drop=ghost?.classList.contains('single-carry')?dropPoint(target,center.x,center.y,billAngle(unit)):null;
- cleanupDrag();
- if(ghost){
-  suppress=Date.now()+350;
-  if(target){if(canCollect()){if(+target.dataset.drop===-1)stashWinnings(from,unit);}else move(from,+target.dataset.drop,unit,twist,drop);}
- }else pointedUnit={from,unit,time:Date.now()};
+ removeCarry(d);
+ if(!ghost){pickStack(from,tapUnit);return;}
+ if(!target)return;
+ if(canCollect()){if(+target.dataset.drop===-1)stashWinnings(from,unit);}
+ else move(from,+target.dataset.drop,unit,one,drop);
 });
-root.addEventListener('pointercancel',e=>{if(e.pointerId===drag?.second?.id)drag.second=null;else if(e.pointerId===drag?.p)cleanupDrag();});
+function cancelContact(e){
+ const d=contacts.get(e.pointerId);if(!d)return;
+ if(e.pointerId===d.second?.id){d.second=null;releaseContact(e.pointerId);}
+ else removeCarry(d);
+}
+root.addEventListener('pointercancel',cancelContact);
+root.addEventListener('lostpointercapture',e=>{if(e.target===root)cancelContact(e);});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const k=b.dataset.act,i=+b.dataset.i;
 if(k==='home'){if(S&&['round-score','choose','topic-intro','options','reading','bet','reveal','transition'].includes(S.state)&&!confirm('¿Salir de esta partida? No se guardará el resultado.'))return;home();}
 else if(k==='voice'){if(!('speechSynthesis' in window))return;db.voice=!db.voice;save();voiceButton();if(!db.voice){hush();if(S?.state==='reading'&&S.showPrompt)finishReadingSilently(S);}}
@@ -699,13 +760,9 @@ else if(k==='rotate'&&canBet()&&selectedUnit!==null){
  paintQuestion();$('[data-act=rotate]')?.focus({preventScroll:true});
 }
 else if(k==='collect')stashWinnings(i,null,true);
-else if(k==='pick'&&Date.now()>=suppress){
+else if(k==='pick'&&!pickWasHandled(e)){
  const picked=Number(e.target.closest('[data-fajo]')?.dataset.fajo??NaN);
- const pointer=pointedUnit?.from===i&&Date.now()-pointedUnit.time<350?pointedUnit.unit:NaN;pointedUnit=null;
- const unit=Number.isFinite(picked)?picked:Number.isFinite(pointer)?pointer:null;
- if(canCollect()){stashWinnings(i,unit);return;}
- if(selected===i&&selectedUnit===unit){selected=null;selectedUnit=null;}else{selected=i;selectedUnit=unit;}
- S.landing=null;paintQuestion();$(`button[data-stack="${i}"]`)?.focus({preventScroll:true});
+ pickStack(i,Number.isFinite(picked)?picked:null);
 }
 else if(k==='drop')move(selected??-1,i);
 else if(k==='lock'&&S?.state==='bet'&&S.rotatedAt===undefined){if(S.reserve){S.feedback='Aún tienes '+money(S.reserve)+' en la reserva. Colócalos o espera a que acabe el tiempo.';paintQuestion();}else resolve(true);}

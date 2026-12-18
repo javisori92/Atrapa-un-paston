@@ -1103,3 +1103,7 @@ body:has(.game-view.bet-lit) #host-dialog .dialog-card.timed-notice{pointer-even
  0%,100%{opacity:.62;transform:scale(.94)}
  52%{opacity:1;transform:scale(1.2)}
 }
+
+/* Preserve scroll and pinch-to-zoom without interpreting fast taps as zoom. */
+html,body,#app,button,select{touch-action:manipulation}
+.game-view .cash-stack{touch-action:none;-webkit-touch-callout:none}

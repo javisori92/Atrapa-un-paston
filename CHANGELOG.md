@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.66 · 18 de diciembre de 2026
+- En pantallas táctiles, el doble toque ya no amplía la página; se conserva el zoom de accesibilidad en zonas sin arrastre.
+- Dos personas pueden arrastrar fajos distintos a la vez en la misma pantalla. Se conserva el giro de un fajo con dos dedos y el movimiento por cantidad mediante los controles.
+
 ## 0.65 · 18 de diciembre de 2026
 - Ocho preguntas verificadas de emisiones de 2024 y 2025: dos de ronda 2, una de ronda 3, cuatro de ronda 4 y una de ronda 5. Total: 171 (25, 22, 18, 22, 17, 10, 22 y 35).
 
