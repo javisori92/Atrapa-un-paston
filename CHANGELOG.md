@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.67 · 18 de diciembre de 2026
+- La pantalla final reutiliza el marcador del plató, muestra ronda y premio y permite desplegar el dinero salvado en cada ronda.
+- Se bloquea el zoom por pellizco en pantallas táctiles sin quitar el desplazamiento ni el arrastre simultáneo.
+
 ## 0.66 · 18 de diciembre de 2026
 - En pantallas táctiles, el doble toque ya no amplía la página; se conserva el zoom de accesibilidad en zonas sin arrastre.
 - Dos personas pueden arrastrar fajos distintos a la vez en la misma pantalla. Se conserva el giro de un fajo con dos dedos y el movimiento por cantidad mediante los controles.

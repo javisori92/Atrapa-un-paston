@@ -1104,6 +1104,25 @@ body:has(.game-view.bet-lit) #host-dialog .dialog-card.timed-notice{pointer-even
  52%{opacity:1;transform:scale(1.2)}
 }
 
-/* Preserve scroll and pinch-to-zoom without interpreting fast taps as zoom. */
-html,body,#app,button,select{touch-action:manipulation}
+/* Keep one-finger scrolling without allowing page zoom on touch screens. */
+html,body,#app,button,select{touch-action:manipulation;touch-action:pan-x pan-y}
 .game-view .cash-stack{touch-action:none;-webkit-touch-callout:none}
+
+/* La salida vuelve al mismo monitor del plató, sin el reloj ni las trampillas. */
+.game-view.result-stage{min-height:100%;height:auto;overflow:visible;justify-content:center;padding:clamp(16px,4vmin,44px) clamp(10px,4vw,36px);background-position:50% 38%}
+.finish-content{width:min(100%,48rem);display:grid;justify-items:center;gap:clamp(8px,2vmin,17px)}
+.finish-content>.eyebrow{margin:0}
+.finish-content>h1{font-size:clamp(1.5rem,5vw,3rem);letter-spacing:-.03em;line-height:1.04;margin:0;text-wrap:balance}
+.game-view.result-stage .round-scoreboard{width:min(100%,40rem);max-width:100%;margin:0;flex:none}
+.finish-message{width:min(100%,34rem);margin:0;padding:10px 16px;color:#fff4ff;background:#151133ee;border:1px solid #625ad0;border-radius:12px;text-wrap:balance}
+.finish-actions{gap:7px;margin:0}
+.finish-actions button{font-size:clamp(.8rem,2.4vw,1rem);padding-inline:clamp(7px,2vw,14px)}
+.finish-history{width:min(100%,34rem);text-align:left;background:#130f2de8;border:1px solid #4d436b;border-radius:12px}
+.finish-history summary{cursor:pointer;padding:12px 14px;min-height:44px;font-weight:720}
+.finish-history ol{margin:0 12px 8px;padding:0;list-style:none}
+.finish-history li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 3px;border-top:1px solid #584864}
+.finish-history small{display:block;color:#ccccdf;overflow-wrap:anywhere}
+.finish-history strong{color:#ffe0a2;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:680px) and (orientation:portrait){
+ .game-view.result-stage{justify-content:flex-start;padding-top:clamp(18px,5dvh,42px)}
+}

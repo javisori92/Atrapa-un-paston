@@ -97,16 +97,21 @@ function themeStage(chosen=null){
  const row=chosen?'<span class="theme-picked"'+label(chosen)+'>'+esc(chosen.t)+'</span>':S.choices.map((q,i)=>'<button type="button" class="theme-awaiting" aria-hidden="true" data-act="topic" data-i="'+i+'"'+label(q)+' disabled>'+esc(q.t)+'</button>').join('');
  shell('<div class="studio theme-studio"><section class="video-wall theme-wall broadcast-topics" data-picked="'+(chosen?'true':'false')+'"><h2 class="sr-only">'+(chosen?'Tema elegido':'Elige un tema')+'</h2><div class="wall-answers theme-options">'+row+'</div></section>'+stageCash()+'</div>',true);
 }
-function roundScoreboard(round){
+function scoreMonitor(round,finished=false){
  const rounds=Array.from({length:8},(_,i)=>{
-  const n=i+1,state=n<round.round?'done':n===round.round?'current':'pending';
-  const label=state==='done'?'<span class="sr-only">Pregunta '+n+' superada</span><img class="progress-fajo" src="round-fajo.svg" alt="" aria-hidden="true">':'<span>'+n+'</span>';
-  return '<li class="progress-tile '+state+'"'+(state==='current'?' aria-current="step"':'')+'>'+label+'</li>';
+  const n=i+1,done=n<round.round||(finished&&n===round.round&&round.total>0);
+  const state=done?'done':n===round.round?'current':'pending';
+  const label=done?'<span class="sr-only">Pregunta '+n+' superada</span><img class="progress-fajo" src="round-fajo.svg" alt="" aria-hidden="true">':'<span>'+n+'</span>';
+  return '<li class="progress-tile '+state+'"'+(n===round.round?' aria-current="step"':'')+'>'+label+'</li>';
  }).join('');
- shell('<div class="studio theme-studio"><section class="video-wall theme-wall broadcast-topics round-scoreboard" aria-label="Marcador de avance">'+
-  '<div class="round-score-face" role="status"><h2 class="sr-only">Pregunta '+round.round+' de 8</h2>'+
+ const heading=finished?'Llegaste a la ronda '+round.round+' de 8':'Pregunta '+round.round+' de 8';
+ return '<section class="video-wall theme-wall broadcast-topics round-scoreboard" aria-label="'+(finished?'Marcador final':'Marcador de avance')+'">'+
+  '<div class="round-score-face"'+(finished?'':' role="status"')+'><h2 class="sr-only">'+heading+'</h2>'+
   '<ol class="round-score-steps" aria-label="Preguntas">'+rounds+'</ol>'+
-  '<p class="round-score-cash"><span class="sr-only">Dinero en juego: </span>'+money(round.total)+'</p></div></section>'+stageCash()+'</div>',true);
+  '<p class="round-score-cash"><span class="sr-only">'+(finished?'Premio final: ':'Dinero en juego: ')+'</span>'+money(round.total)+'</p></div></section>';
+}
+function roundScoreboard(round){
+ shell('<div class="studio theme-studio">'+scoreMonitor(round)+stageCash()+'</div>',true);
 }
 async function resizeStage(round,from,to){
  const stage=$('.game-view'),table=stage?.querySelector('.question-studio .desk'),grid=table?.querySelector('.traps'),retiring=grid?.lastElementChild;
@@ -599,6 +604,7 @@ async function resolve(manual=false){
  await animateTrap($('.tray[data-drop="'+rival+'"]'),round.alloc[rival]);if(S!==round)return;
  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){await sleep(sceneWait(550));if(S!==round)return;}
  round.focusDoors=null;round.doors[rival]='fallen';
+ (round.history??=[]).push({number:round.round,topic:round.q.t,keep});
  round.doors[correct]='saved';round.state='shown';round.total=keep;round.reserve=0;round.fajos[-1]=[];
  const outro=hostLine(keep?(round.round===8?'win':'survive'):'lose',false);
  round.description=[hostFlow.outcome({r:round.round,initial,keep,announced:lostAnnounced},money,outro),hostFlow.explanation(round.q,round.answers[correct].text)].filter(Boolean).join(' ');
@@ -607,7 +613,23 @@ async function resolve(manual=false){
  paintQuestion();dialogue(round.description,()=>{if(S===round&&round.state==='shown'){round.canContinue=true;paintQuestion();}});
 }
 function recordGame(){if(S.recorded)return;S.recorded=true;db.records.push({p:db.current,cash:S.round===8?S.total:0,round:S.round,at:Date.now()});save();}
-function result(){hush();closeDialogue();root.innerHTML='<section class="sheet result"><p class="eyebrow">'+(S.total?'PREMIO FINAL':'FIN DE PARTIDA')+'</p><h2>'+esc(profile()?.name||'Resultado')+'</h2><p class="total">'+money(S.total)+'</p><p>Has llegado a la pregunta '+S.round+' de 8.</p><div class="bottom"><button class="gold" data-act="again">Jugar otra vez</button><button class="quiet" data-act="records">Ver récords</button><button class="quiet" data-act="home">Menú principal</button></div></section>';}
+function result(){
+ hush();closeDialogue();cleanupDrag();
+ S.state='finished';
+ const won=S.total>0&&S.round===8;
+ const prize=won?S.total:0;
+ const line=won?'¡Enhorabuena! Has superado las ocho rondas.':'Esta vez no te llevas dinero. ¡Mucha suerte en la próxima partida!';
+ const recap=S.history?.length?'<details class="finish-history"><summary>Ver resumen de las rondas</summary>'+
+  '<ol>'+S.history.map(h=>'<li><span><b>Ronda '+h.number+'</b><small>'+esc(h.topic)+'</small></span><strong aria-label="'+money(h.keep)+' salvados">'+money(h.keep)+'</strong></li>').join('')+'</ol></details>':'';
+ root.innerHTML='<section class="stage game-view result result-stage" aria-labelledby="final-title"><div class="finish-content">'+
+  '<p class="eyebrow">'+(won?'PREMIO FINAL':'FIN DE PARTIDA')+'</p>'+
+  '<h1 id="final-title" tabindex="-1">'+(won?'¡Has llegado al final!':'Ronda '+S.round+' de 8')+'</h1>'+
+  scoreMonitor({...S,total:prize},true)+
+  '<p class="finish-message">'+line+'</p>'+
+  '<div class="bottom finish-actions"><button class="gold" data-act="again">Jugar otra vez</button><button class="quiet" data-act="records">Ver récords</button><button class="quiet" data-act="home">Menú principal</button></div>'+
+  recap+'</div></section>';
+ root.scrollTop=0;$('#final-title')?.focus({preventScroll:true});
+}
 function start(){if(!profile()){profiles();return;}const questions=bank();if(Array.from({length:8},(_,i)=>i+1).some(r=>new Set(questions.filter(q=>q.r===r).map(q=>rotation.canonical(q.t))).size<2)){root.insertAdjacentHTML('beforeend','<p class="feedback">El banco necesita al menos dos temas distintos con preguntas válidas en cada ronda.</p>');return;}S={round:1,total:40,state:'choose'};choose();}
 // Capture on the persistent root: painting a wager replaces its child buttons.
 const carries=new Map(), contacts=new Map(), handledClicks=new Map();
@@ -793,5 +815,11 @@ function syncOrientation(){
  if(rotated&&S.rotatedAt===undefined){S.rotatedAt=Date.now();cleanupDrag();}
  else if(!rotated&&S.rotatedAt!==undefined){S.end+=Date.now()-S.rotatedAt;delete S.rotatedAt;updateClock();}
 }
+// Safari's gesture event is separate from Pointer Events. Cancel only the
+// native gesture, so independent bill drags and one-finger scroll still work.
+function preventPagePinch(e){
+ if(e.cancelable&&(navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches))e.preventDefault();
+}
+for(const type of ['gesturestart','gesturechange'])document.addEventListener(type,preventPagePinch,{capture:true,passive:false});
 landscape.addEventListener('change',syncOrientation);shortTouch.addEventListener('change',syncOrientation);
 home();voiceButton();syncOrientation();
