@@ -268,47 +268,55 @@ function questionHeading(round){
   round.questionLetters.map((letter,i)=>'<span class="question-glyph'+(i<round.questionTyped?'':' question-ink-wait')+'">'+esc(letter)+'</span>').join('')+
   '</span></h2>';
 }
-function finishQuestionReading(round){
- if(S!==round||round.state!=='reading')return;
- round.readDone=true;
- if(round.questionTyped===round.questionLetters.length)startClock();
-}
-function finishReadingSilently(round){
- clearTimeout(round.readTimer);
- const interval=halfWait(Math.min(4400,Math.max(1600,round.q.q.split(/\s+/).length*255)));
- round.readTimer=setTimeout(()=>finishQuestionReading(round),interval);
+function questionTypingTimeline(letters){
+ // Un tecleo irregular, con pequeñas pausas entre ideas, no una velocidad fija.
+ const cadence=[33,46,30,39,28,44,35,48,31,42,37];
+ let elapsed=55;
+ const moments=letters.map((letter,i)=>{
+  const previous=letters[i-1]??'';
+  const base=/\s/u.test(letter)?24:cadence[(i+(i>>2))%cadence.length];
+  const pause=/[,;:]/u.test(previous)?115:/[.!?…]/u.test(previous)?165:0;
+  elapsed+=base+pause;
+  return elapsed;
+ });
+ // Las preguntas largas tampoco deben frenar demasiado el ritmo del juego.
+ const scale=Math.min(1,4200/elapsed);
+ return moments.map(ms=>ms*scale);
 }
 function typeQuestion(round){
  const full=round.questionLetters.length;
  if(!full||round.questionTyped===full)return;
- const duration=halfWait(Math.min(2600,Math.max(550,full*28)));
+ const timeline=questionTypingTimeline(round.questionLetters);
  const start=performance.now();
  function frame(now){
   if(S!==round||round.state!=='reading')return;
-  const count=Math.min(full,Math.floor(full*(now-start)/duration));
+  let count=round.questionTyped;
+  while(count<full&&now-start>=timeline[count])count++;
   if(count>round.questionTyped){
    const glyphs=$('.question')?.querySelectorAll('.question-glyph');
    for(let i=round.questionTyped;i<count;i++)glyphs?.[i]?.classList.remove('question-ink-wait');
    round.questionTyped=count;
   }
   if(round.questionTyped<full)requestAnimationFrame(frame);
-  else if(round.readDone)startClock();
+  else startClock();
  }
  requestAnimationFrame(frame);
 }
 function readQuestion(round){
- round.state='reading';round.showPrompt=true;round.readDone=false;
+ round.state='reading';round.showPrompt=true;
  saveUsedQuestion(round);
  const q=round.q.q;
  round.questionLetters=questionSegmenter?Array.from(questionSegmenter.segment(q),x=>x.segment):Array.from(q.normalize('NFC'));
  round.questionTyped=window.matchMedia('(prefers-reduced-motion: reduce)').matches?round.questionLetters.length:0;
- paintQuestion();typeQuestion(round);
- if(db.voice)speak(q,()=>finishQuestionReading(round));
- else finishReadingSilently(round);
+ paintQuestion();
+ if(db.voice)speak(q);
+ if(round.questionTyped===round.questionLetters.length)startClock();
+ else typeQuestion(round);
 }
 function startClock(){
- if(S?.state!=='reading'||!S.showPrompt||!S.readDone||S.questionTyped!==S.questionLetters.length)return;
- clearTimeout(S.readTimer);hush();closeDialogue();S.state='bet';S.end=Date.now()+60000;syncOrientation();
+ if(S?.state!=='reading'||!S.showPrompt||S.questionTyped!==S.questionLetters.length)return;
+ // La locución de la pregunta puede acabar por sí sola; no condiciona el reloj.
+ closeDialogue();S.state='bet';S.end=Date.now()+60000;syncOrientation();
  const stage=$('.stage'),clock=$('#clock');
  stage.classList.remove('opening-options');stage.classList.add('bet-lit');
  clock.classList.remove('clock-hidden');clock.classList.add('ticking');
@@ -774,7 +782,7 @@ root.addEventListener('pointercancel',cancelContact);
 root.addEventListener('lostpointercapture',e=>{if(e.target===root)cancelContact(e);});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const k=b.dataset.act,i=+b.dataset.i;
 if(k==='home'){if(S&&['round-score','choose','topic-intro','options','reading','bet','reveal','transition'].includes(S.state)&&!confirm('¿Salir de esta partida? No se guardará el resultado.'))return;home();}
-else if(k==='voice'){if(!('speechSynthesis' in window))return;db.voice=!db.voice;save();voiceButton();if(!db.voice){hush();if(S?.state==='reading'&&S.showPrompt)finishReadingSilently(S);}}
+else if(k==='voice'){if(!('speechSynthesis' in window))return;db.voice=!db.voice;save();voiceButton();if(!db.voice)hush();}
 else if(k==='profiles')profiles();else if(k==='records')records();else if(k==='editor')editor();else if(k==='edit')editor(b.dataset.id);
 else if(k==='topic')openQuestion(i);else if(k==='again')start();
 else if(k==='rotate'&&canBet()&&selectedUnit!==null){

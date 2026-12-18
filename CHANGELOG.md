@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.68 · 18 de diciembre de 2026
+- La pregunta se escribe más despacio, con un ritmo irregular y pequeñas pausas en la puntuación. El minuto de apuesta empieza al aparecer el último carácter, sin esperar a la locución.
+
 ## 0.67 · 18 de diciembre de 2026
 - La pantalla final reutiliza el marcador del plató, muestra ronda y premio y permite desplegar el dinero salvado en cada ronda.
 - Se bloquea el zoom por pellizco en pantallas táctiles sin quitar el desplazamiento ni el arrastre simultáneo.
