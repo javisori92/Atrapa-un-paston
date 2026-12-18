@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.65 · 18 de diciembre de 2026
+- Ocho preguntas verificadas de emisiones de 2024 y 2025: dos de ronda 2, una de ronda 3, cuatro de ronda 4 y una de ronda 5. Total: 171 (25, 22, 18, 22, 17, 10, 22 y 35).
+
 ## 0.64 · 18 de diciembre de 2026
 - Una pregunta de Música verificada en la primera ronda de la emisión del 9 de marzo de 2024. Total: 163 (25, 20, 17, 18, 16, 10, 22 y 35).
 
