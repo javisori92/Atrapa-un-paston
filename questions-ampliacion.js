@@ -165,3 +165,8 @@ window.TV.push(
  {"id":"em-3faa76b7b4a1fb7a","r":5,"t":"Música","q":"¿Cuál es una canción de Rosalía?","a":["Akureyri","Chiki chiki","Saoko"],"c":2,"s":"https://www.antena3.com/programas/millon/respuesta-mas-rapida-angel-esperanza-piden-parar-tiempo-9-segundos_20250125679564ff1236b6000166fd12.html","editorial":false},
  {"id":"em-9a535bbebe849f51","r":6,"t":"Alimentación","q":"¿Por qué las manzanas suelen flotar en el agua?","a":["Tienen más densidad que el agua","Contienen aire","Llevan flotador salvavidas"],"c":1,"s":"https://www.antena3.com/programas/millon/mejores-momentos/manzanas-flotador-salvavidas-confusa-respuesta-que-enfrenta-alicia-juan_2023012563d1b24f1162f5000133cddb.html","editorial":true}
 );
+
+/* 0.64: pregunta adicional cotejada en el vídeo de Antena 3. */
+window.TV.push(
+ {"id":"em-c2387c7e03851e56","r":1,"t":"Música","q":"¿En qué baile se ponen las manos en los bolsillos?","a":["Vals","Country","Bollywood","Twerking"],"c":1,"s":"https://www.antena3.com/programas/millon/menuda-exhibicion-patricia-silvia-dan-todo-ritmo-coyote-dax_2024030965ecd3e8dac83100010834a8.html","editorial":true}
+);
