@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.71 · 18 de diciembre de 2026
+- Una pregunta de Música de una emisión oficial, verificada en la ronda 6. Total: 175 (25, 22, 19, 23, 17, 12, 22 y 35).
+
 ## 0.70 · 18 de diciembre de 2026
 - Una pregunta de Historia de una emisión oficial, verificada en la ronda 4. Total: 174 (25, 22, 19, 23, 17, 11, 22 y 35).
 

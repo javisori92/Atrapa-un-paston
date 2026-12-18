@@ -193,3 +193,8 @@ window.TV.push(
 window.TV.push(
  {"id":"em-20260328-angel-mila-r4-nostradamus","r":4,"t":"Historia","q":"¿Qué hizo Nostradamus, famoso por sus predicciones?","a":["Publicó un libro de recetas","Viajó a la Luna","Predijo un apagón en España","Diseñó un tipo de reloj"],"c":0,"s":"https://www.antena3.com/programas/millon/bonito-momento-sufrimiento-mila-nostradamus-predijo-apagon-espana_2026032869c8552283aca52e0e3d0772.html","editorial":true}
 );
+
+/* 0.71: pregunta verificada con vídeo oficial, en su ronda original. */
+window.TV.push(
+ {"id":"em-20230119-r6-sin-pijama","r":6,"t":"Música","q":"¿Cuál de estas artistas canta «Sin pijama»?","a":["Cardi B","Becky G","Jessie J"],"c":1,"s":"https://www.antena3.com/programas/millon/mejores-momentos/manel-fuentes-baila-pijama_2023011963c8fd68f0501d00013783e5.html","editorial":true}
+);
