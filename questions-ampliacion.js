@@ -152,3 +152,8 @@ window.TV.push(
  {"id":"em-0f3ea97fb0f34dd8","r":3,"t":"Alimentación","q":"¿Qué libera una cebolla al cortarla que nos hace llorar?","a":["Agua oxigenada","Gas","Polvo","Amoniaco"],"c":1,"s":"https://www.antena3.com/programas/millon/jorge-pierde-todos-regalos-cebolla_20111223571ee8554beb287a291b5710.html","editorial":false},
  {"id":"em-58b2bdac5ee8bfb5","r":8,"t":"España","q":"¿Cuál de estos es un municipio de Castilla-La Mancha?","a":["Amarillo","Chillón"],"c":1,"s":"https://www.antena3.com/programas/millon/pueblo-chillon-tio-sobrina-ganan-20000-euros-atrapa-millon_20121128571dff5d4beb287a2919c2d9.html","editorial":false}
 );
+
+/* 0.62: emisión del 9-III-2024; vídeo 00:02 y marcador de avance a 7/8 ~00:56. */
+window.TV.push(
+ {"id":"em-219d6bf4819990cf","r":6,"t":"Cine","q":"¿Qué película está protagonizada por un sheriff?","a":["Solo ante el peligro","Murieron con las botas puestas","Aquí llega Condemor"],"c":0,"s":"https://www.antena3.com/programas/millon/puedes-parar-tiempo-dos-preguntas-final-gemelos-juegan-todo_2024030965ece61ad3310300013d062c.html","editorial":true}
+);

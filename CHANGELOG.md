@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.62 · 18 de diciembre de 2026
+- Una pregunta de Cine verificada en la ronda 6 de la emisión del 9 de marzo de 2024. Total: 158 (24, 20, 17, 16, 15, 9, 22 y 35). Se mantiene la rotación, sin mostrar las respuestas en el catálogo.
+
 ## 0.61 · 17 de diciembre de 2026
 - Tres preguntas verificadas de emisiones de Antena 3: dos de ronda 3 y una de la final. Total: 157 (24, 20, 17, 16, 15, 8, 22 y 35). La final alcanza su objetivo. Se preservan las preguntas anteriores y la rotación.
 
