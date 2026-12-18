@@ -182,3 +182,9 @@ window.TV.push(
  {"id":"em-195e667f2251dc16","r":4,"t":"Animales","q":"¿Cuál de estas especies puede reproducirse sin aparearse?","a":["Tigre de Bengala","Dragón de Komodo","Galgo español","Tortuga del desierto"],"c":1,"s":"https://www.antena3.com/programas/millon/juanra-bonet-aclara-particularidad-que-hace-tan-especial-dragon-komodo_2024021765d1337f344c980001a95a52.html","editorial":true},
  {"id":"em-b6c3cae0c618f076","r":5,"t":"Osos","q":"¿De qué color tiene las orejas el oso panda?","a":["Blanco","Negro","Una de cada color"],"c":1,"s":"https://www.antena3.com/programas/millon/estefania-raquel-sufren-color-osos-panda-como-nos-sabemos-esto_20250201679e95e8797cbb00013e103f.html","editorial":false}
 );
+
+/* 0.69: dos preguntas verificadas con vídeo oficial, en su ronda original. */
+window.TV.push(
+ {"id":"em-802f439db5927e19","r":3,"t":"Tradiciones","q":"¿Qué se hace tradicionalmente en Dinamarca al dar la medianoche de Año Nuevo?","a":["Bebiendo un litro de gazpacho","Saltando desde una silla","Rompiendo un plato","Saliendo por una ventana"],"c":1,"s":"https://www.antena3.com/programas/millon/dije-que-tradiciones-intensa-discusion-pareja-maite-jose-ano-nuevo-dinamarca_202501116782e3dbbc785b0001783ca9.html","editorial":false},
+ {"id":"em-2d142d9852d84b0d","r":6,"t":"Lengua","q":"¿Cuál de estas palabras proviene de una costumbre medieval?","a":["Megamillonario","Manirroto","Bancarrota"],"c":2,"s":"https://www.antena3.com/programas/millon/patri-sara-punto-perderlo-todo-desconocimiento-palabra-que-manirroto_2024021765d1356e344c980001a95eea.html","editorial":true}
+);

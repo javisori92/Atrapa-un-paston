@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.69 · 18 de diciembre de 2026
+- Dos preguntas de emisiones oficiales: una de Tradiciones en ronda 3 y una de Lengua en ronda 6. Total: 173 (25, 22, 19, 22, 17, 11, 22 y 35).
+
 ## 0.68 · 18 de diciembre de 2026
 - La pregunta se escribe más despacio, con un ritmo irregular y pequeñas pausas en la puntuación. El minuto de apuesta empieza al aparecer el último carácter, sin esperar a la locución.
 
