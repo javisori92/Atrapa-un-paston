@@ -198,3 +198,10 @@ window.TV.push(
 window.TV.push(
  {"id":"em-20230119-r6-sin-pijama","r":6,"t":"Música","q":"¿Cuál de estas artistas canta «Sin pijama»?","a":["Cardi B","Becky G","Jessie J"],"c":1,"s":"https://www.antena3.com/programas/millon/mejores-momentos/manel-fuentes-baila-pijama_2023011963c8fd68f0501d00013783e5.html","editorial":true}
 );
+
+/* 0.72: preguntas verificadas con vídeo oficial, en su ronda original. */
+window.TV.push(
+ {"id":"em-20130307-r7-rata-canguro","r":7,"t":"Animales","q":"¿Cuál de estos animales existe?","a":["Rata canguro","Elefante murciélago","Cerdo cebra"],"c":0,"s":"https://www.antena3.com/programas/millon/animales-raros-atrapa-millon_20130307571cac896584a8abb581bf58.html","editorial":true},
+ {"id":"em-20121121-r8-nobel-oscar","r":8,"t":"Ganar","q":"¿Qué premio ganó antes un español?","a":["Nobel","Óscar"],"c":0,"s":"https://www.antena3.com/programas/millon/madre-hijo-valencia-llevan-premio-nobel-15000-atrapa-millon_20121121571e09544beb287a2919c9c1.html","editorial":false},
+ {"id":"em-20230202-r8-rodaje-verano","r":8,"t":"Cine","q":"¿Cuál de estas películas navideñas se rodó en verano?","a":["¡Qué bello es vivir!","Solo en casa"],"c":0,"s":"https://www.antena3.com/programas/millon/mejores-momentos/navidad-pleno-verano-cine-hace-perder-todo-dinero-sonia-sara_2023020263dafd4abf44120001a989ab.html","editorial":true}
+);
