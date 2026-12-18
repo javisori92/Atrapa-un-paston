@@ -188,3 +188,8 @@ window.TV.push(
  {"id":"em-802f439db5927e19","r":3,"t":"Tradiciones","q":"¿Qué se hace tradicionalmente en Dinamarca al dar la medianoche de Año Nuevo?","a":["Bebiendo un litro de gazpacho","Saltando desde una silla","Rompiendo un plato","Saliendo por una ventana"],"c":1,"s":"https://www.antena3.com/programas/millon/dije-que-tradiciones-intensa-discusion-pareja-maite-jose-ano-nuevo-dinamarca_202501116782e3dbbc785b0001783ca9.html","editorial":false},
  {"id":"em-2d142d9852d84b0d","r":6,"t":"Lengua","q":"¿Cuál de estas palabras proviene de una costumbre medieval?","a":["Megamillonario","Manirroto","Bancarrota"],"c":2,"s":"https://www.antena3.com/programas/millon/patri-sara-punto-perderlo-todo-desconocimiento-palabra-que-manirroto_2024021765d1356e344c980001a95eea.html","editorial":true}
 );
+
+/* 0.70: pregunta verificada con vídeo oficial, en su ronda original. */
+window.TV.push(
+ {"id":"em-20260328-angel-mila-r4-nostradamus","r":4,"t":"Historia","q":"¿Qué hizo Nostradamus, famoso por sus predicciones?","a":["Publicó un libro de recetas","Viajó a la Luna","Predijo un apagón en España","Diseñó un tipo de reloj"],"c":0,"s":"https://www.antena3.com/programas/millon/bonito-momento-sufrimiento-mila-nostradamus-predijo-apagon-espana_2026032869c8552283aca52e0e3d0772.html","editorial":true}
+);
