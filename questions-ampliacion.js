@@ -157,3 +157,11 @@ window.TV.push(
 window.TV.push(
  {"id":"em-219d6bf4819990cf","r":6,"t":"Cine","q":"¿Qué película está protagonizada por un sheriff?","a":["Solo ante el peligro","Murieron con las botas puestas","Aquí llega Condemor"],"c":0,"s":"https://www.antena3.com/programas/millon/puedes-parar-tiempo-dos-preguntas-final-gemelos-juegan-todo_2024030965ece61ad3310300013d062c.html","editorial":true}
 );
+
+/* 0.63: cuatro nuevas fichas verificadas; fuentes individuales. */
+window.TV.push(
+ {"id":"em-0f2107b2bb4056b2","r":4,"t":"Geografía","q":"¿Dónde se ha registrado la temperatura más fría de la Tierra?","a":["Sierra de Madrid","Groenlandia","Antártida","Sáhara"],"c":2,"s":"https://www.antena3.com/programas/millon/que-dolor-madre-hija-pierden-medio-millon-euros_2024032365ff566017c56e0001ce909a.html","editorial":true},
+ {"id":"em-d27030f847e415d8","r":4,"t":"Animales","q":"¿Cuál puede poner más de un millón de huevos en una sola puesta?","a":["Bacalao","Gallina","Sardina","Lagartija"],"c":0,"s":"https://www.antena3.com/programas/millon/desastre-plato-dos-amigas-leganes-pierden-mas-mitad-dinero_2024031665f61d07649e3a000165e966.html","editorial":false},
+ {"id":"em-3faa76b7b4a1fb7a","r":5,"t":"Música","q":"¿Cuál es una canción de Rosalía?","a":["Akureyri","Chiki chiki","Saoko"],"c":2,"s":"https://www.antena3.com/programas/millon/respuesta-mas-rapida-angel-esperanza-piden-parar-tiempo-9-segundos_20250125679564ff1236b6000166fd12.html","editorial":false},
+ {"id":"em-9a535bbebe849f51","r":6,"t":"Alimentación","q":"¿Por qué las manzanas suelen flotar en el agua?","a":["Tienen más densidad que el agua","Contienen aire","Llevan flotador salvavidas"],"c":1,"s":"https://www.antena3.com/programas/millon/mejores-momentos/manzanas-flotador-salvavidas-confusa-respuesta-que-enfrenta-alicia-juan_2023012563d1b24f1162f5000133cddb.html","editorial":true}
+);

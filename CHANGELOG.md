@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.63 · 18 de diciembre de 2026
+- Cuatro preguntas nuevas de Antena 3: dos de ronda 4, una de ronda 5 y una de ronda 6. Total: 162 (24, 20, 17, 18, 16, 10, 22 y 35).
+
 ## 0.62 · 18 de diciembre de 2026
 - Una pregunta de Cine verificada en la ronda 6 de la emisión del 9 de marzo de 2024. Total: 158 (24, 20, 17, 16, 15, 9, 22 y 35). Se mantiene la rotación, sin mostrar las respuestas en el catálogo.
 
