@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.77 · 2026-12-19
+
+- Icono instalable sin círculo, con el 💸 centrado y un 11 % más grande; variante con margen para máscaras de Android.
+
 ## 0.76 · 2026-12-19
 
 - Eliminadas las letras A, B, C y D de las trampillas y sus carteles. Se conservan las respuestas, las apuestas y los importes.
