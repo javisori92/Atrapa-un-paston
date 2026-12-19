@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.74 · 19 de diciembre de 2026
+- Durante el juego, mantener pulsado ya no activa la selección ni el menú táctil del navegador. Se conserva la selección en los campos de texto.
+
 ## 0.73 · 19 de diciembre de 2026
 - «Todos» y «5 fajos» vuelven a arrastrar la cantidad elegida con un dedo en móvil y tablet. Con «1 fajo» se conservan el arrastre simultáneo y el giro con dos dedos.
 

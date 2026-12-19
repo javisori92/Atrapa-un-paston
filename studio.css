@@ -1126,3 +1126,10 @@ html,body,#app,button,select{touch-action:manipulation;touch-action:pan-x pan-y}
 @media (max-width:680px) and (orientation:portrait){
  .game-view.result-stage{justify-content:flex-start;padding-top:clamp(18px,5dvh,42px)}
 }
+
+/* iOS: no long-press selection or link/image callout on the game surface.
+   Keep the native text tools in the question editor and other text fields. */
+body{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body :where(input,textarea,[contenteditable]:not([contenteditable="false"])){
+ -webkit-touch-callout:default;-webkit-user-select:text;user-select:text
+}

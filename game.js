@@ -834,5 +834,14 @@ function preventPagePinch(e){
  if(e.cancelable&&(navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches))e.preventDefault();
 }
 for(const type of ['gesturestart','gesturechange'])document.addEventListener(type,preventPagePinch,{capture:true,passive:false});
+// A long press is still a normal game gesture, not a request to select text.
+function preventGameSelection(e){
+ const target=e.target;
+ if(!e.cancelable||target?.isContentEditable||target?.closest?.('input,textarea'))return;
+ const nativeTouchMenu=e.type==='contextmenu'&&(e.pointerType==='touch'||e.pointerType==='pen'||
+   (!e.pointerType&&(navigator.maxTouchPoints>0||matchMedia('(any-pointer: coarse)').matches)));
+ if(e.type==='selectstart'||nativeTouchMenu)e.preventDefault();
+}
+for(const type of ['selectstart','contextmenu'])document.addEventListener(type,preventGameSelection,{capture:true,passive:false});
 landscape.addEventListener('change',syncOrientation);shortTouch.addEventListener('change',syncOrientation);
 home();voiceButton();syncOrientation();
