@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.76 · 2026-12-19
+
+- Eliminadas las letras A, B, C y D de las trampillas y sus carteles. Se conservan las respuestas, las apuestas y los importes.
+
 ## 0.75 · 2026-12-19
 
 - El icono instalable conserva el fondo morado e incorpora el emoji 💸 centrado.

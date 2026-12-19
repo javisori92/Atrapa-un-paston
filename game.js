@@ -351,13 +351,12 @@ function paintQuestion(){
  shell('<div class="studio question-studio"><section class="video-wall"><p class="eyebrow">'+esc(S.q.t)+(S.round===8?' · TODO O NADA':'')+'</p>'+questionHeading(S)+'</section><div class="desk"><div class="traps n'+n+'">'+S.answers.map((x,i)=>{
  const covered=S.state==='options'&&i>=S.visibleOptions;
  const state=S.doors?.[i]||'', focus=S.focusDoors?.includes(i)?' last-pair':'';
- const label=String.fromCharCode(65+i);
  const fallen=state==='fallen',amount=money(S.alloc[i]);
  const loss=fallen?'<div class="trap-loss"><strong>'+amount+'</strong><span>SE VAN</span></div>':'';
  const meta=fallen?'':'<span class="money">'+amount+'</span>'+
   (active?'<button class="place" data-act="drop" data-i="'+i+'" aria-label="Colocar en '+esc(x.text)+'">Colocar</button>':
    closed?'<span class="trap-state">'+(state==='saved'?'Correcta':state==='opening'?'Abriendo':'Cerrada')+'</span>':'');
- return '<article class="tray '+state+focus+'" data-drop="'+i+'"><div class="answer'+(covered?' answer-covered':'')+'"><span class="letter" aria-hidden="true">'+label+'</span><span'+(covered?' aria-hidden="true"':'')+'>'+(covered?'◆ ATRAPA <b>UN PASTÓN</b>':esc(x.text))+'</span></div><div class="pad"><div class="well"></div><div class="shutter"></div><div class="lip"></div><div class="floor-money">'+stack(i,S.alloc[i],!active&&!(collecting&&state==='saved'),fallen)+'</div><span class="pad-letter" aria-hidden="true">'+label+'</span>'+loss+'</div><div class="tray-meta">'+meta+'</div></article>';
+ return '<article class="tray '+state+focus+'" data-drop="'+i+'"><div class="answer'+(covered?' answer-covered':'')+'"><span'+(covered?' aria-hidden="true"':'')+'>'+(covered?'◆ ATRAPA <b>UN PASTÓN</b>':esc(x.text))+'</span></div><div class="pad"><div class="well"></div><div class="shutter"></div><div class="lip"></div><div class="floor-money">'+stack(i,S.alloc[i],!active&&!(collecting&&state==='saved'),fallen)+'</div>'+loss+'</div><div class="tray-meta">'+meta+'</div></article>';
  }).join('')+'</div>'+
  ('<div class="reserve money-shelf'+(transfer?' between-rounds':'')+(revealed&&!transfer?' shelf-ended':'')+'" data-drop="-1"><span class="reserve-label">'+(transfer?'Para la próxima pregunta':'Reserva')+' <b>'+money(S.reserve)+'</b></span><div class="shelf-cash"><span class="upright-piles cash-sizer" style="--pile-count:4" aria-hidden="true"><span class="pile"></span></span>'+stack(-1,S.reserve,!active)+'</div><div class="shelf-actions">'+(active?'<button data-act="drop" data-i="-1">Devolver aquí</button><label class="quick">Mover <select id="qty"><option value="1">1 fajo</option><option value="5">5 fajos</option><option value="all">Todos</option></select></label>'+(selectedUnit!==null?'<button type="button" data-act="rotate">Girar fajo</button>':''):collecting?'<button type="button" class="quiet" id="collect-cash" data-act="collect" data-i="'+S.doors.indexOf('saved')+'">Recoger fajos</button>':transfer&&S.reserve===S.total?'<span class="collected-note">Listo para la siguiente pregunta</span>':'')+'</div></div>')+'<span class="desk-edge" aria-hidden="true"></span></div></div>'+
  '<p class="feedback'+(revealed?' sr-only':'')+'" aria-live="polite">'+esc(S.feedback)+'</p>',true);
@@ -461,7 +460,7 @@ function stack(i,n,disabled=false,fallen=false){
  const hits=S.landing?.to===i?S.landing.n:0;
  const view=(i===-1?'<span class="bundles" aria-hidden="true">'+bundles(n,hits,S.fajos?.[i]||[],!disabled,true)+'</span>':padBills(i,n,hits,!disabled))+'<span class="stack-count">'+label+'</span>';
  if(disabled)return '<div class="cash-stack fixed-cash" data-bundles="'+n+'">'+view+'</div>';
- return '<button class="cash-stack" data-stack="'+i+'" data-bundles="'+n+'" data-act="pick" data-i="'+i+'" aria-label="'+label+(i===-1?' en reserva':' en la trampilla '+String.fromCharCode(65+i))+'" aria-pressed="'+(selected===i)+'">'+view+'</button>';
+ return '<button class="cash-stack" data-stack="'+i+'" data-bundles="'+n+'" data-act="pick" data-i="'+i+'" aria-label="'+label+(i===-1?' en reserva':' en la trampilla '+(i+1))+'" aria-pressed="'+(selected===i)+'">'+view+'</button>';
 }
 const available=i=>i===-1?S.reserve:S.alloc[i];
 function move(from,to,unit=selectedUnit,one=false,drop=null,quantity=S.qty){if(!canBet()||S.rotatedAt!==undefined||!available(from))return; if(S.state==='bet'&&Date.now()>=S.end){resolve();return;}
