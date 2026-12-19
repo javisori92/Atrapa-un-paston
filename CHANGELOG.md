@@ -1,5 +1,8 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.73 · 19 de diciembre de 2026
+- «Todos» y «5 fajos» vuelven a arrastrar la cantidad elegida con un dedo en móvil y tablet. Con «1 fajo» se conservan el arrastre simultáneo y el giro con dos dedos.
+
 ## 0.72 · 18 de diciembre de 2026
 - Tres preguntas verificadas de emisiones oficiales: una de la ronda 7 y dos de la final. Total: 178 (25, 22, 19, 23, 17, 12, 23 y 37).
 

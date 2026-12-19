@@ -464,7 +464,7 @@ function stack(i,n,disabled=false,fallen=false){
  return '<button class="cash-stack" data-stack="'+i+'" data-bundles="'+n+'" data-act="pick" data-i="'+i+'" aria-label="'+label+(i===-1?' en reserva':' en la trampilla '+String.fromCharCode(65+i))+'" aria-pressed="'+(selected===i)+'">'+view+'</button>';
 }
 const available=i=>i===-1?S.reserve:S.alloc[i];
-function move(from,to,unit=selectedUnit,one=false,drop=null){if(!canBet()||S.rotatedAt!==undefined||!available(from))return; if(S.state==='bet'&&Date.now()>=S.end){resolve();return;}
+function move(from,to,unit=selectedUnit,one=false,drop=null,quantity=S.qty){if(!canBet()||S.rotatedAt!==undefined||!available(from))return; if(S.state==='bet'&&Date.now()>=S.end){resolve();return;}
  if(from===to){
   if(to<0||!drop||inHand(unit)||!S.fajos[to].includes(unit))return;
   S.fajos[to]=S.fajos[to].filter(id=>id!==unit).concat(unit);
@@ -472,7 +472,7 @@ function move(from,to,unit=selectedUnit,one=false,drop=null){if(!canBet()||S.rot
  }
  const origin=S.fajos[from],dest=S.fajos[to],free=origin.filter(id=>!inHand(id));
  if(!free.length||(one&&!free.includes(unit)))return;
- const n=one?1:S.qty==='all'?free.length:Math.min(free.length,+S.qty);
+ const n=one?1:quantity==='all'?free.length:Math.min(free.length,+quantity);
  const a=[...S.alloc];let res=S.reserve;
  if(from<0)res-=n;else a[from]-=n;
  if(to<0)res+=n;else a[to]+=n;
@@ -648,7 +648,7 @@ function dragGhost(d){
  d.fromNote?.classList.remove("lifted");
  const g=document.createElement('span');g.className='cash-ghost';
  const count=S.fajos[d.from].filter(id=>id===d.unit||!inHand(id)).length;
- const n=d.one?1:S.qty==='all'?count:Math.min(count,+S.qty);
+ const n=d.one?1:d.quantity==='all'?count:Math.min(count,+d.quantity);
  if(n===1&&d.fromNote){
   g.classList.add('single-carry');
   g.style.setProperty('--carry-w',d.fromNote.offsetWidth+'px');g.style.setProperty('--carry-h',d.fromNote.offsetHeight+'px');
@@ -723,7 +723,7 @@ root.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'&&canBet()){
   // Different visible bills are independent. A second finger on the same
   // bill (or immediately beside its floating copy) still rotates it.
-  const twist=[...carries.values()].find(d=>d.touch&&!d.second&&
+  const twist=[...carries.values()].find(d=>d.touch&&d.one&&!d.second&&
    (hitUnit===d.unit||(!b&&!e.target.closest('button,input,select,label')&&Math.hypot(e.clientX-d.px,e.clientY-d.py)<=42)));
   if(twist){
    twist.second={id:e.pointerId,x:e.clientX,y:e.clientY};
@@ -738,9 +738,14 @@ root.addEventListener('pointerdown',e=>{
  if(!note)return;
  const rect=hit?.getBoundingClientRect(),unit=Number(note.dataset.fajo),touch=e.pointerType==='touch';
  if(!Number.isFinite(unit))return;
+ // Read the quantity for every pointer type and keep it fixed until drop.
+ // Only single-fajo carries can overlap, so a group cannot share its bills
+ // with a second finger or change underneath it while it is being dragged.
+ const quantity=S.qty,one=canCollect()||Number(quantity)===1;
+ if([...carries.values()].some(d=>!one||!d.one))return;
  const d={fromNote:note,gripX:rect?e.clientX-rect.left-rect.width/2:0,gripY:rect?e.clientY-rect.top-rect.height/2:0,
   gripTurn:billAngle(unit),from:+b.dataset.stack,x:e.clientX,y:e.clientY,px:e.clientX,py:e.clientY,
-  p:e.pointerId,touch,one:touch||canCollect(),unit,tapUnit:hitUnit};
+  p:e.pointerId,touch,one,quantity,unit,tapUnit:hitUnit};
  carries.set(d.p,d);contacts.set(d.p,d);root.setPointerCapture?.(d.p);
  e.preventDefault();
 });
@@ -764,14 +769,14 @@ root.addEventListener('pointerup',e=>{
  suppressPick(e.pointerId);
  if(e.pointerId===d.second?.id){d.second=null;releaseContact(e.pointerId);return;}
  d.px=e.clientX;d.py=e.clientY;
- const {from,ghost,unit,one,tapUnit}=d,center=dragCenter(d);
+ const {from,ghost,unit,one,quantity,tapUnit}=d,center=dragCenter(d);
  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-drop]');
  const drop=ghost?.classList.contains('single-carry')?dropPoint(target,center.x,center.y,billAngle(unit)):null;
  removeCarry(d);
  if(!ghost){pickStack(from,tapUnit);return;}
  if(!target)return;
  if(canCollect()){if(+target.dataset.drop===-1)stashWinnings(from,unit);}
- else move(from,+target.dataset.drop,unit,one,drop);
+ else move(from,+target.dataset.drop,unit,one,drop,quantity);
 });
 function cancelContact(e){
  const d=contacts.get(e.pointerId);if(!d)return;
