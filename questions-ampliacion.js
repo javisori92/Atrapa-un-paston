@@ -205,3 +205,8 @@ window.TV.push(
  {"id":"em-20121121-r8-nobel-oscar","r":8,"t":"Ganar","q":"¿Qué premio ganó antes un español?","a":["Nobel","Óscar"],"c":0,"s":"https://www.antena3.com/programas/millon/madre-hijo-valencia-llevan-premio-nobel-15000-atrapa-millon_20121121571e09544beb287a2919c9c1.html","editorial":false},
  {"id":"em-20230202-r8-rodaje-verano","r":8,"t":"Cine","q":"¿Cuál de estas películas navideñas se rodó en verano?","a":["¡Qué bello es vivir!","Solo en casa"],"c":0,"s":"https://www.antena3.com/programas/millon/mejores-momentos/navidad-pleno-verano-cine-hace-perder-todo-dinero-sonia-sara_2023020263dafd4abf44120001a989ab.html","editorial":true}
 );
+
+window.TV.push(
+ {"id":"em-20130509-r1-raices-hortalizas","r":1,"t":"Hortalizas","q":"¿De cuál de estas hortalizas no nos comemos la raíz?","a":["Nabo","Calabacín","Zanahoria","Remolacha"],"c":1,"s":"https://www.antena3.com/programas/millon/raices-profundas-atrapa-millon_20130509571c885a6584a8abb581a997.html","editorial":true},
+ {"id":"em-20120709-r4-gol-olimpico","r":4,"t":"Fútbol","q":"¿Desde dónde se marca un gol olímpico?","a":["Córner","Portería contraria","Círculo central","Banquillo"],"c":0,"s":"https://www.antena3.com/programas/millon/cristina-lasvignes-intentado-ayudar-pero-pierden-todo-atrapa-millon_20120709571e6d044beb287a291a5a4b.html"}
+);

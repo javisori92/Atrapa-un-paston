@@ -1,5 +1,10 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.75 · 2026-12-19
+
+- El icono instalable conserva el fondo morado e incorpora el emoji 💸 centrado.
+- Dos preguntas de emisiones oficiales añadidas en las rondas 1 y 4. Total: 180.
+
 ## 0.74 · 19 de diciembre de 2026
 - Durante el juego, mantener pulsado ya no activa la selección ni el menú táctil del navegador. Se conserva la selección en los campos de texto.
 
