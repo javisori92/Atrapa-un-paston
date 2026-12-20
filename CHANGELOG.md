@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.80 · 2026-12-20
+
+- Dos preguntas de la ronda final, cotejadas con las emisiones diarias del 23 de noviembre de 2012 y del 23 de septiembre de 2013. Total: 187; primera ronda sin cambios.
+
 ## 0.79 · 2026-12-20
 
 - Una nueva pregunta de primera ronda de la edición diaria de Antena 3, con sus cuatro opciones originales. Primera ronda: 27 preguntas. Total: 185.

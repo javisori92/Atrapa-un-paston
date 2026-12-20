@@ -221,3 +221,9 @@ window.TV.push(
 
 /* 0.79: primera pregunta de la emisión diaria del 8 de febrero de 2013. */
 window.TV.push({"id":"em-20130208-r1-reyes-magos","r":1,"t":"Tradiciones","q":"Según la tradición, ¿en qué eran expertos los Reyes Magos?","a":["Medicina","Papiroflexia","Astronomía","Abogacía"],"c":2,"s":"https://www.antena3.com/programas/millon/profesion-rey-mago-atrapa-millon_20130208571cbe984beb287a2918f77b.html","editorial":true});
+
+/* 0.80: dos preguntas finales de la edición diaria de Antena 3. */
+window.TV.push(
+ {"id":"em-20121123-r8-garrapinadas","r":8,"t":"Postres","q":"¿Con qué se preparan tradicionalmente las almendras garrapiñadas?","a":["Azúcar","Miel"],"c":0,"s":"https://www.antena3.com/programas/millon/amigas-ganan-5000-atrapa-millon-gracias-almendras-garrapinadas_20121123571e076b6584a8abb5823cc0.html","editorial":false},
+ {"id":"em-20130923-r8-verano-boreal","r":8,"t":"Estaciones","q":"¿Qué verano disfrutamos en España?","a":["Austral","Boreal"],"c":1,"s":"https://www.antena3.com/programas/millon/aum-reparte-maximo-premio-historia_20130923571c55794beb287a2918add0.html","editorial":true}
+);
