@@ -218,3 +218,6 @@ window.TV.push(
  {"id":"em-20121003-r8-gracil","r":8,"t":"Cuerpo humano","q":"¿Cuál es un músculo del cuerpo humano?","a":["Ligero","Grácil"],"c":1,"s":"https://www.antena3.com/programas/millon/madre-hijo-pierden-20000-euros-culpa-musculo-gracil-atrapa-millon_20121003571e2f236584a8abb5827097.html","editorial":false},
  {"id":"em-20121130-r8-carpaccio","r":8,"t":"Pintores","q":"¿Qué plato recibe su nombre en honor a un pintor?","a":["Sándwich","Carpaccio"],"c":1,"s":"https://www.antena3.com/programas/millon/carpaccio-15000-euros-amigos-minglanilla-atrapa-millon_20121130571dfd554beb287a2919c114.html","editorial":false}
 );
+
+/* 0.79: primera pregunta de la emisión diaria del 8 de febrero de 2013. */
+window.TV.push({"id":"em-20130208-r1-reyes-magos","r":1,"t":"Tradiciones","q":"Según la tradición, ¿en qué eran expertos los Reyes Magos?","a":["Medicina","Papiroflexia","Astronomía","Abogacía"],"c":2,"s":"https://www.antena3.com/programas/millon/profesion-rey-mago-atrapa-millon_20130208571cbe984beb287a2918f77b.html","editorial":true});
