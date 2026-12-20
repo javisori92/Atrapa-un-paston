@@ -210,3 +210,11 @@ window.TV.push(
  {"id":"em-20130509-r1-raices-hortalizas","r":1,"t":"Hortalizas","q":"¿De cuál de estas hortalizas no nos comemos la raíz?","a":["Nabo","Calabacín","Zanahoria","Remolacha"],"c":1,"s":"https://www.antena3.com/programas/millon/raices-profundas-atrapa-millon_20130509571c885a6584a8abb581a997.html","editorial":true},
  {"id":"em-20120709-r4-gol-olimpico","r":4,"t":"Fútbol","q":"¿Desde dónde se marca un gol olímpico?","a":["Córner","Portería contraria","Círculo central","Banquillo"],"c":0,"s":"https://www.antena3.com/programas/millon/cristina-lasvignes-intentado-ayudar-pero-pierden-todo-atrapa-millon_20120709571e6d044beb287a291a5a4b.html"}
 );
+
+/* 0.78: nuevas preguntas cotejadas con Antena 3, en su ronda de emisión. */
+window.TV.push(
+ {"id":"em-20260307-r4-tarta-isabel","r":4,"t":"Historia","q":"¿Qué se subastó más de 60 años después de prepararse para la boda de Isabel II de Inglaterra?","a":["Palacio de Buckingham","Ramo de la novia","Trozo de tarta","Liga de la novia"],"c":2,"s":"https://www.antena3.com/programas/millon/tarta-boda-isabel-inglaterra-costo-750000-euros-alto-precio-que-pagaron-charlie-raul_2026030769aca683e1ff634075de8270.html","editorial":true},
+ {"id":"em-20110429-r5-grafito","r":5,"t":"Minerales","q":"¿Cuál de estos es un mineral?","a":["Granito","Grafito","Radón"],"c":1,"s":"https://www.antena3.com/programas/millon/maria-bego-quinta-sexta-pregunta_20110429574705c64beb287180b93c25.html","editorial":true},
+ {"id":"em-20121003-r8-gracil","r":8,"t":"Cuerpo humano","q":"¿Cuál es un músculo del cuerpo humano?","a":["Ligero","Grácil"],"c":1,"s":"https://www.antena3.com/programas/millon/madre-hijo-pierden-20000-euros-culpa-musculo-gracil-atrapa-millon_20121003571e2f236584a8abb5827097.html","editorial":false},
+ {"id":"em-20121130-r8-carpaccio","r":8,"t":"Pintores","q":"¿Qué plato recibe su nombre en honor a un pintor?","a":["Sándwich","Carpaccio"],"c":1,"s":"https://www.antena3.com/programas/millon/carpaccio-15000-euros-amigos-minglanilla-atrapa-millon_20121130571dfd554beb287a2919c114.html","editorial":false}
+);

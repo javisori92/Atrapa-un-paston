@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.78 · 2026-12-20
+
+- Cuatro preguntas nuevas de Antena 3: una en la cuarta ronda, una en la quinta y dos en la final. Total: 184. Sin cambios de reglas ni de interfaz.
+
 ## 0.77 · 2026-12-19
 
 - Icono instalable sin círculo, con el 💸 centrado y un 11 % más grande; variante con margen para máscaras de Android.
