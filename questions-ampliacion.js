@@ -227,3 +227,7 @@ window.TV.push(
  {"id":"em-20121123-r8-garrapinadas","r":8,"t":"Postres","q":"¿Con qué se preparan tradicionalmente las almendras garrapiñadas?","a":["Azúcar","Miel"],"c":0,"s":"https://www.antena3.com/programas/millon/amigas-ganan-5000-atrapa-millon-gracias-almendras-garrapinadas_20121123571e076b6584a8abb5823cc0.html","editorial":false},
  {"id":"em-20130923-r8-verano-boreal","r":8,"t":"Estaciones","q":"¿Qué verano disfrutamos en España?","a":["Austral","Boreal"],"c":1,"s":"https://www.antena3.com/programas/millon/aum-reparte-maximo-premio-historia_20130923571c55794beb287a2918add0.html","editorial":true}
 );
+
+window.TV.push(
+ {"id":"em-20110426-r1-culebra","r":1,"t":"Televisión","q":"¿Cuál de estos nombres corresponde a un personaje de la serie «Los protegidos» de Antena 3?","a":["Víbora","Lagartija","Culebra","Salamandra"],"c":2,"s":"https://www.antena3.com/programas/millon/hermanos-gallegos-ganan-10000-euros_20110426574706e74beb287180b93f9a.html","editorial":false}
+);
