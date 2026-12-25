@@ -9,7 +9,7 @@
  function guide(){
   const apple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   hint.textContent=request?'Instálalo para abrir el juego desde su propio icono.':apple?
-   'En Safari, toca Compartir y después «Añadir a pantalla de inicio».':
+   (/CriOS|FxiOS|EdgiOS|OPiOS/i.test(navigator.userAgent)?'Si no aparece esta opción en tu navegador, abre el juego en Safari. ':'')+'Toca Compartir, elige «Añadir a pantalla de inicio», activa «Abrir como app web» si aparece y toca «Añadir».':
    'En el menú del navegador, busca «Instalar aplicación» o «Añadir a pantalla de inicio».';
   nativeButton.hidden=!request;
  }
