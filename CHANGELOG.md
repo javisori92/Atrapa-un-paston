@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.83 · 2026-12-28
+
+- Una pregunta de tercera ronda, cotejada con la emisión diaria del 23 de enero de 2012. Total: 189; primera ronda: 28.
+
 ## 0.82 · 2026-12-25
 
 - Guía de instalación en iPhone/iPad: activar «Abrir como app web» cuando aparezca y confirmar Añadir. Instalación nativa Android sin cambios.
