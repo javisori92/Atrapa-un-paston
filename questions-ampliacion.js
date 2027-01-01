@@ -235,3 +235,12 @@ window.TV.push(
 window.TV.push(
  {"id":"em-20120123-r3-eco","r":3,"t":"Mitología","q":"¿Qué escritor tiene un apellido que coincide con el nombre de una ninfa griega?","a":["Arturo Pérez-Reverte","Umberto Eco","Michael Ende","Fiódor Dostoievski"],"c":1,"s":"https://www.antena3.com/programas/millon/pierden-75000-michael-ende_20111226571edb3b6584a8abb583be26.html","editorial":false}
 );
+
+/* 0.84: cinco preguntas de la edición diaria, cotejadas con Antena 3. */
+window.TV.push(
+ {"id":"em-20110531-r1-ropa-roja","r":1,"t":"Ropa","q":"¿Cuál de estos personajes o deportistas viste de rojo?","a":["Roger Rabbit","Jugador del Boca Juniors","Pedro Picapiedra","Ganador del Giro de Italia"],"c":0,"s":"https://www.antena3.com/programas/millon/madre-hija-van-casa-vacio_201105315746f88d4beb287180b90f1c.html","editorial":false},
+ {"id":"em-20110510-r1-f1-australia","r":1,"t":"Automovilismo","q":"¿Dónde se disputó el primer Gran Premio de Fórmula 1 de la temporada 2011?","a":["Australia","Mónaco","España","Malasia"],"c":0,"s":"https://www.antena3.com/programas/millon/hermanos-vigo-llevan-25000_20110510574701166584a8f862685eff.html","editorial":true},
+ {"id":"em-20111027-r1-normando","r":1,"t":"Europa","q":"¿Cuál de estas denominaciones corresponde a alguien de Francia?","a":["Frisón","Normando","Valón","Teutón"],"c":1,"s":"https://www.antena3.com/programas/millon/pierden-155000-euros-primera-pregunta-atrapa-millon_20111027571f063c6584a8abb583e3d6.html","editorial":false},
+ {"id":"em-20110504-r2-betis","r":2,"t":"Historia","q":"¿Con qué nombre llamaban los romanos al río Guadalquivir?","a":["Cartujo","Sevillanos","Betis","Olé"],"c":2,"s":"https://www.antena3.com/programas/millon/doble-premio-10000-pasan-final_20110504574703f06584a8f86268695f.html","editorial":true},
+ {"id":"em-20110518-r7-orangutan","r":7,"t":"Lengua","q":"¿Qué significa «orangután» en su lengua de origen?","a":["Espalda peluda","Amable y amistoso","Hombre de los bosques"],"c":2,"s":"https://www.antena3.com/programas/millon/ramito-violetas-pierden-145000_201105185746fc126584a8f862684d1f.html","editorial":true}
+);
