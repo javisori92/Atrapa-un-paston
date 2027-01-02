@@ -244,3 +244,11 @@ window.TV.push(
  {"id":"em-20110504-r2-betis","r":2,"t":"Historia","q":"¿Con qué nombre llamaban los romanos al río Guadalquivir?","a":["Cartujo","Sevillanos","Betis","Olé"],"c":2,"s":"https://www.antena3.com/programas/millon/doble-premio-10000-pasan-final_20110504574703f06584a8f86268695f.html","editorial":true},
  {"id":"em-20110518-r7-orangutan","r":7,"t":"Lengua","q":"¿Qué significa «orangután» en su lengua de origen?","a":["Espalda peluda","Amable y amistoso","Hombre de los bosques"],"c":2,"s":"https://www.antena3.com/programas/millon/ramito-violetas-pierden-145000_201105185746fc126584a8f862684d1f.html","editorial":true}
 );
+
+/* 0.85: cuatro preguntas de Antena 3, edición diaria. */
+window.TV.push(
+ {"id":"em-20111202-r1-rebujito","r":1,"t":"Bebidas","q":"¿Cuál se prepara con vino manzanilla?","a":["Sangría","Agua de Valencia","Tinto de verano","Rebujito"],"c":3,"s":"https://www.antena3.com/programas/millon/mariluz-roberto-primero-pregunta_20111202571e9e3e6584a8abb5831c42.html","editorial":false},
+ {"id":"em-20120202-r1-nancy-sinatra","r":1,"t":"Canciones","q":"¿Qué canción popularizó Nancy Sinatra en los años 60?","a":["These Boots Are Made for Walkin’","Sandy","Quando, Quando, Quando","Lady Marmalade"],"c":0,"s":"https://www.antena3.com/programas/millon/miguel-angel-edurne-consiguen-170000-euros-primera-pregunta_20120202571ed3774beb287a291b3733.html","editorial":false},
+ {"id":"em-20111213-r2-duetos","r":2,"t":"Parejas","q":"En diciembre de 2011, ¿cuáles de estos artistas habían grabado un tema juntos?","a":["Chayanne y Miguel Bosé","Mick Jagger y Rosendo","Frank Sinatra y Bono","Dolly Parton y Dyango"],"c":2,"s":"https://www.antena3.com/programas/millon/laura-olga-finalizan-participacion-segunda-pregunta_20111213571eba324beb287a291b070b.html","editorial":false},
+ {"id":"em-20111219-r2-musica-noventa","r":2,"t":"Música","q":"¿Qué famosa canción es de los años 90?","a":["Yesterday","Me colé en una fiesta","La chica de ayer","Y nos dieron las diez"],"c":3,"s":"https://www.antena3.com/programas/millon/pierden-80000-euros-segunda-pregunta-atrapa-millon_20111219571eeb2d6584a8abb583d4cf.html","editorial":false}
+);

@@ -1,5 +1,9 @@
 # Registro de cambios de Atrapa un pastón
 
+## 0.85 · 2027-01-02
+
+- Cuatro preguntas oficiales de la edición diaria de Antena 3 (dos de R1 y dos de R2), cotejadas con los tableros y las resoluciones de los vídeos originales. Total: 198; primera ronda: 33. Se mantiene la rotación y el resto de la aplicación.
+
 ## 0.84 · 2027-01-01
 
 - Cinco preguntas cotejadas con la edición diaria oficial de Antena 3: tres de primera ronda, una de segunda y una de séptima. Total: 194; primera ronda: 31.
